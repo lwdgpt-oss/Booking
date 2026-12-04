@@ -1,5 +1,1369 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>English Beginner — Параметры курса</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>English Beginner — Параметры курса · v0.4</title>
+<style>
+:root{--inline_height-inline_height_m:24px;--inline_height-inline_height_l:28px;--inline_height-inline_height_xl:32px;--offset-offset_m:12px;--offset-offset_s:8px;--offset-offset_xs:6px;--offset-offset_3xs:2px;--font-font-size-font-size_m:14px;--font-font-family-default:Inter,Arial;--font-font-weight-regular:400;--font-font-weight-bold:600;--components-button-border-radius_button:100px;--background-background-color:#fff;--background-unaccented_background-color:#f6f6f6;--background-contrast-pale_color:#f1f1f1;--background-contrast-success_color:#129f35;--background-contrast-success_hover_color:#0b8d2b;--background-contrast-primary_color:#e65d28;--text-text-color:#000;--text-label_text-color:#8991a9;--text-label_contrast_text-color:#656c87;--text-link_text-color:#2562aa;--text-contrast_text-color:#fff;--border-unaccented_border-color:#ccd1d9;--border-border-color:#eaeaea;--border-radius-border-radius_s:8px;--blur-shadow-blur_d:4px;--color-shadow-color_d:#0002;--extra-marker_color:#e65c16;--extra-item_selected_color:#05121e;--extra-item_selected_icon-color:#fff;--components-toggle-text-color_switcher:#8991a9;--components-toggle-selected_text-color_switcher:#333;--background-opacity-translucent_background-color:#b9b9b9b3}
+/* Local fallback for the UI Kit components. The linked kit overrides these rules when available. */
+.tumbler{--tb-h:var(--inline_height-inline_height_m);--tb-pad:var(--offset-offset_m);--tb-fs:var(--font-font-size-font-size_m);--tb-fg:var(--text-label_contrast_text-color);--tb-fg-h:var(--text-text-color);--tb-bg-h:var(--background-contrast-pale_color);--tb-sel-bg:var(--background-background-color);--tb-sel-fg:var(--text-text-color);--tb-sel-sh:0 0 var(--blur-shadow-blur_d) var(--color-shadow-color_d);position:relative;display:inline-flex;align-items:center;vertical-align:top;max-width:100%;height:var(--tb-h);padding:0 1px;gap:1px;border-radius:var(--components-button-border-radius_button);background:var(--background-contrast-pale_color);font-family:var(--font-font-family-default),sans-serif;font-size:var(--tb-fs);font-weight:var(--font-font-weight-regular);line-height:normal;user-select:none}
+.tumbler__item{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-width:0;height:calc(var(--tb-h) - 2px);margin:0;padding:0 var(--tb-pad);border:0;border-radius:var(--components-button-border-radius_button);font:inherit;white-space:nowrap;color:var(--tb-fg);background:transparent;cursor:pointer}
+.tumbler__input{position:absolute;left:0;top:0;width:1px;height:1px;margin:0;padding:0;opacity:0;pointer-events:none}.tumbler__caption{min-width:0;overflow:hidden;text-overflow:ellipsis}.tumbler__item:is(:hover,.is-hover){color:var(--tb-fg-h);background:var(--tb-bg-h)}.tumbler__item:is(.is-selected,[aria-checked="true"],:has(>.tumbler__input:checked)){color:var(--tb-sel-fg);background:var(--tb-sel-bg);box-shadow:var(--tb-sel-sh)}
+.df-panel{display:flex;flex-direction:column;gap:12px;overflow:auto;background:white;font-size:14px;letter-spacing:-.1974px}.df-panel__top{display:flex;flex-direction:column;gap:6px;margin-bottom:auto}.df-devices{display:flex;gap:4px;padding-left:6px}.df-device{display:flex;align-items:center;justify-content:center;width:40px;height:20px;border-radius:10px;background:white;box-shadow:0 0 4px #0002}.df-device.is-on{background:var(--extra-item_selected_color);color:var(--extra-item_selected_icon-color)}.df-size{display:flex;align-items:center;height:20px;padding-left:6px;font-size:12px;color:var(--text-label_text-color)}.df-card{display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:8px;background:#f0f0f0}.df-options{display:flex;flex-direction:column;gap:2px;padding:4px 6px;border-radius:8px;background:white}.df-radio{display:flex;align-items:flex-start;text-align:left;background:none;border:0;padding:0;margin:0;font:inherit}.df-radio__box{width:20px;height:24px;flex:none;display:flex;align-items:center;justify-content:center}.df-radio__box::before{content:'';width:12px;height:12px;border:1px solid var(--border-unaccented_border-color);border-radius:50%}.df-radio.is-on .df-radio__box::before{border-color:var(--background-contrast-primary_color);background:var(--background-contrast-primary_color);box-shadow:inset 0 0 0 1px white}.df-radio__text{padding:3px 0 4px;color:var(--components-toggle-text-color_switcher);white-space:nowrap}.df-radio.is-on .df-radio__text{color:var(--components-toggle-selected_text-color_switcher)}
+
+/* Exact Saby UI Kit 1.22.0 source (default theme tokens and requested components).
+   Kept inline so the local preview also uses the original checkbox/menu geometry. */
+:root {
+  --extra-marker_color: #cc3d00;
+  --extra-readonly_marker-color: #ffdbcc;
+  --text-text-color: #000000;
+  --text-hover_text-color: #575757;
+  --text-contrast_text-color: #ffffff;
+  --text-unaccented_text-color: #999999;
+  --text-unaccented_hover_text-color: #666666;
+  --text-primary_text-color: #cc3d00;
+  --text-primary_hover_text-color: #e27140;
+  --text-secondary_text-color: #313e78;
+  --text-secondary_hover_text-color: #1e5391;
+  --text-label_text-color: #8991a9;
+  --text-label_hover_text-color: #313e78;
+  --text-label_contrast_text-color: #656c87;
+  --text-link_text-color: #2562aa;
+  --text-link_hover_text-color: #153f6f;
+  --text-danger_text-color: #c2140a;
+  --text-danger_hover_text-color: #e50c00;
+  --text-success_text-color: #298e3c;
+  --text-success_hover_text-color: #28bd44;
+  --text-warning_text-color: #e6a119;
+  --text-warning_hover_text-color: #f6c055;
+  --text-info_text-color: #5a49ab;
+  --text-info_hover_text-color: #7e70c2;
+  --text-readonly_text-color: #cccccc;
+  --icon-icon-color: #333333;
+  --icon-hover_icon-color: #575757;
+  --icon-contrast_icon-color: #ffffff;
+  --icon-unaccented_icon-color: #cccccc;
+  --icon-unaccented_hover_icon-color: #999999;
+  --icon-primary_icon-color: #f47843;
+  --icon-primary_hover_icon-color: #db4200;
+  --icon-secondary_icon-color: #656c87;
+  --icon-secondary_hover_icon-color: #1e5391;
+  --icon-label_icon-color: #8991a9;
+  --icon-label_hover_icon-color: #313e78;
+  --icon-link_icon-color: #2562aa;
+  --icon-link_hover_icon-color: #153f6f;
+  --icon-danger_icon-color: #c2140a;
+  --icon-danger_hover_icon-color: #e50c00;
+  --icon-success_icon-color: #298e3c;
+  --icon-success_hover_icon-color: #28bd44;
+  --icon-warning_icon-color: #e6a119;
+  --icon-warning_hover_icon-color: #f6c055;
+  --icon-info_icon-color: #5a49ab;
+  --icon-info_hover_icon-color: #7e70c2;
+  --icon-readonly_icon-color: #cccccc;
+  --border-border-color: #eaeaea;
+  --border-unaccented_border-color: #d2d6da;
+  --border-unaccented_hover_border-color: #8f99a3;
+  --border-primary_border-color: #f88f62;
+  --border-primary_hover_border-color: #f55714;
+  --border-secondary_border-color: #529edc;
+  --border-secondary_hover_border-color: #0065b8;
+  --border-pale_border-color: #e5e7eb;
+  --border-pale_hover_border-color: #e4e4e4;
+  --border-danger_border-color: #f86a62;
+  --border-danger_hover_border-color: #f51f14;
+  --border-success_border-color: #50ce68;
+  --border-success_hover_border-color: #00a31f;
+  --border-warning_border-color: #f8c662;
+  --border-warning_hover_border-color: #f5aa14;
+  --border-info_border-color: #7b62f8;
+  --border-info_hover_border-color: #3a14f5;
+  --border-readonly_border-color: #e4e4e4;
+  --background-background-color: #ffffff;
+  --background-hover_background-color: #f3f4f8;
+  --background-active_background-color: #eff1f5;
+  --background-contrast_background-color: #f3f5f7;
+  --background-unaccented_background-color: #f8f8f8;
+  --background-unaccented_hover_background-color: #eff0f4;
+  --background-unaccented_active_background-color: #e7e9ec;
+  --background-unaccented_adaptive_background-color: #ecedee;
+  --background-primary_background-color: #fff8f5;
+  --background-primary_hover_background-color: #fff1eb;
+  --background-primary_active_background-color: #ffe6db;
+  --background-secondary_background-color: #f5faff;
+  --background-secondary_hover_background-color: #ebf4ff;
+  --background-secondary_active_background-color: #dbecff;
+  --background-danger_background-color: #fff7f7;
+  --background-danger_hover_background-color: #ffeceb;
+  --background-danger_active_background-color: #ffdddb;
+  --background-success_background-color: #f7fff8;
+  --background-success_hover_background-color: #ebffee;
+  --background-success_active_background-color: #dbffe2;
+  --background-warning_background-color: #fffcf7;
+  --background-warning_hover_background-color: #fff8eb;
+  --background-warning_active_background-color: #fff3db;
+  --background-info_background-color: #f8f7ff;
+  --background-info_hover_background-color: #eeebff;
+  --background-info_active_background-color: #e1dbff;
+  --background-readonly_background-color: #dce1e4;
+  --background-same-primary_same_background-color: #fff1eb;
+  --background-same-primary_hover_same_background-color: #ffe6db;
+  --background-same-primary_active_same_background-color: #ffdbcc;
+  --background-same-secondary_same_background-color: #ebf4ff;
+  --background-same-secondary_hover_same_background-color: #dbecff;
+  --background-same-secondary_active_same_background-color: #cce4ff;
+  --background-same-danger_same_background-color: #ffeceb;
+  --background-same-danger_hover_same_background-color: #ffdddb;
+  --background-same-danger_active_same_background-color: #ffcfcc;
+  --background-same-success_same_background-color: #ecf9ec;
+  --background-same-success_hover_same_background-color: #e0f5e0;
+  --background-same-success_active_same_background-color: #d5f1d5;
+  --background-same-warning_same_background-color: #fff8eb;
+  --background-same-warning_hover_same_background-color: #fff3db;
+  --background-same-warning_active_same_background-color: #ffeecc;
+  --background-same-info_same_background-color: #eeebff;
+  --background-same-info_hover_same_background-color: #e1dbff;
+  --background-same-info_active_same_background-color: #d4ccff;
+  --background-contrast-unaccented_contrast_background-color: #dbdbdb;
+  --background-contrast-unaccented_hover_contrast_background-color: #cccccc;
+  --background-contrast-unaccented_active_contrast_background-color: #d4d4d4;
+  --background-contrast-primary_color: #f6733c;
+  --background-contrast-primary_hover_color: #e4662f;
+  --background-contrast-primary_active_color: #d6551f;
+  --background-contrast-secondary_color: #265fa1;
+  --background-contrast-secondary_hover_color: #2b5688;
+  --background-contrast-secondary_active_color: #274c77;
+  --background-contrast-pale_color: #3333330d;
+  --background-contrast-pale_hover_color: #3333331a;
+  --background-contrast-pale_active_color: #33333326;
+  --background-contrast-danger_color: #dc2219;
+  --background-contrast-danger_hover_color: #c22219;
+  --background-contrast-danger_active_color: #aa2018;
+  --background-contrast-success_color: #12a12c;
+  --background-contrast-success_hover_color: #128c29;
+  --background-contrast-success_active_color: #127d26;
+  --background-contrast-warning_color: #ecb956;
+  --background-contrast-warning_hover_color: #e5ab38;
+  --background-contrast-warning_active_color: #df9f20;
+  --background-contrast-info_color: #6757b7;
+  --background-contrast-info_hover_color: #5949a7;
+  --background-contrast-info_active_color: #504294;
+  --background-opacity-translucent_background-color: #cdcdcdcc;
+  --background-opacity-translucent_hover_background-color: #c4c4c4cc;
+  --background-opacity-translucent_active_background-color: #bdbdbdcc;
+  --background-opacity-translucent_background-color_light: #ffffff59;
+  --background-opacity-translucent_hover_background-color_light: #ffffff80;
+  --background-opacity-translucent_active_background-color_light: #ffffffb2;
+  --only-mobile-dim_background-color: #00000066;
+  --extra-separator_color: #0000000a;
+  --extra-unaccented_separator_color: #00000014;
+  --extra-brand_color: #0085f2;
+  --extra-unread_text-color: var(--text-primary_text-color);
+  --extra-rate_icon-color: #fec63f;
+  --extra-rate2_color: var(--icon-danger_icon-color);
+  --extra-rate4_color: #e86a15;
+  --extra-rate6_color: var(--extra-rate_icon-color);
+  --extra-rate8_color: #8dc742;
+  --extra-rate10_color: var(--icon-success_icon-color);
+  --extra-item_selected_color: #05121e;
+  --extra-item_selected_text-color: var(--text-contrast_text-color);
+  --extra-item_selected_icon-color: var(--icon-contrast_icon-color);
+  --extra-invalid_border-color: var(--border-danger_border-color);
+  --extra-invalid_focus_background-color: var(--background-danger_background-color);
+  --extra-focused_background-color: #2e66d226;
+  --extra-focused_border-color: #2e66d2;
+  --components-decorator-text_background-color_decoratorhighlight: #fffece;
+  --components-button-secondary_contrast_background-color_button: var(--background-contrast-secondary_color);
+  --components-button-default_contrast_background-color_button: var(--background-background-color);
+  --components-button-translucent_background-color_button: #00000033;
+  --components-button-translucent_hover_background-color_button: #00000040;
+  --components-button-translucent_active_background-color_button: #0000004d;
+  --components-toggle-marker_contrast-color_switcher: var(--background-background-color);
+  --components-input-placeholder-color_inputtext: #8991a999;
+  --components-list-placeholder_text-color_list: #aab0c1;
+  --components-list-detail_contrast_background-color_masterdetail: var(--background-background-color);
+  --components-list-master_item_background-color_list: var(--background-unaccented_background-color);
+  --components-tile-item_background-color_tile: var(--background-background-color);
+  --components-tile-item_border-color_tile: var(--border-border-color);
+  --components-popuptemplate-background-color_stack: var(--background-background-color);
+  --components-popuptemplate-header_background-color_stack: var(--background-unaccented_background-color);
+  --components-popuptemplate-background-color_dialog: var(--background-background-color);
+  --components-popuptemplate-background-color_infobox: var(--background-secondary_background-color);
+  --components-popuptemplate-background-color_sticky: var(--background-background-color);
+  --components-dropdownpopup-item_hover_background-color_menu: var(--background-hover_background-color);
+  --components-filter-item_color_filterview: var(--text-secondary_text-color);
+  --components-slider-marker_background-color_slider: var(--background-background-color);
+  --components-keyboard-default_background-color_keyboard_view: var(--background-background-color);
+  --components-keyboard-default_hover_background-color_keyboard_view: var(--background-hover_background-color);
+  --components-keyboard-default_active_background-color_keyboard_view: var(--background-active_background-color);
+  --components-keyboard-action_background-color_keyboard_view: #f6f6f6;
+  --components-keyboard-action_hover_background-color_keyboard_view: #e5e8eb;
+  --components-keyboard-action_active_background-color_keyboard_view: #dddfe1;
+  --only-mobile-shadow-color: #00000033;
+  --components-keyboard-item_border-color_keyboard_view: #0000000d;
+  --border-hover_border-color: #d0d0d0;
+  --components-toggle-marker-box_background-color_checkbox: var(--background-background-color);
+  --components-treegrid-node_expander_icon-color_treegrid: #313e78;
+  --components-treegrid-node_expander_hover_icon-color_treegrid: #0055bb;
+  --extra-image_background-color: var(--background-unaccented_background-color);
+  --components-popuptemplate-secondary_background-color_confirmation: #0c94ff14;
+  --components-popuptemplate-danger_background-color_confirmation: #dc221914;
+  --components-popuptemplate-success_background-color_confirmation: #12a12c14;
+  --components-popuptemplate-warning_background-color_confirmation: #ecb95614;
+  --components-popuptemplate-info_background-color_confirmation: #6757b714;
+  --components-decorator-readonly_text-color_decorator_fraction: var(--text-readonly_text-color);
+  --components-skeleton-background-color_skeleton: #3333331a;
+  --components-skeleton-background-color_active_skeleton: #33333333;
+  --components-list-tracked_properties_background: #f4f4f4d9;
+  --extra-marker_hover_color: var(--border-pale_border-color);
+  --components-list-master_item_hover_background-color_list: var(--background-secondary_hover_background-color);
+  --components-list-master_item_selected_background-color_list: var(--background-secondary_hover_background-color);
+  --components-scroll-shadow_start-color_scroll: #00000026;
+  --components-scroll-shadow_end-color_scroll: #00000000;
+  --only-mobile-swipe1backgroundcolor: #f19b38;
+  --only-mobile-swipe2backgroundcolor: #4b6fa3;
+  --only-mobile-swipe3backgroundcolor: #07a723;
+  --only-mobile-swipe4backgroundcolor: #d04049;
+  --only-mobile-swipe5backgroundcolor: #b4b4b4;
+  --only-mobile-swipe6backgroundcolor: #e44766;
+  --only-mobile-placeholderbordercolor: #9aa2b5;
+  --only-mobile-placeholderskincolor: #ffffff00;
+  --only-mobile-placeholderhaircolor: #ffffff00;
+  --only-mobile-placeholderdresscolor: #ffffff00;
+  --components-button-readonly_border-color_button: var(--border-readonly_border-color);
+  --components-button-readonly_background-color_button: var(--background-background-color);
+  --components-compactdatepicker-calendar_today_color_compactdatepicker: var(--extra-brand_color);
+  --components-filter-item_hover_color_filterview: var(--text-secondary_hover_text-color);
+  --components-horizontalwizard-current_item_background-color_wizard-horizontal: #1766bf;
+  --components-horizontalwizard-selected_item_background-color_wizard-horizontal: #f0f5fb;
+  --components-verticalwizard-wizard-vertical_background-color_default: var(--background-background-color);
+  --components-verticalwizard-marker_color_wizard-vertical: var(--extra-brand_color);
+  --extra-unaccented_color: #999999;
+  --components-button-translucent_background-color_light_button: var(--background-opacity-translucent_background-color_light);
+  --components-button-translucent_hover_background-color_light_button: var(--background-opacity-translucent_hover_background-color_light);
+  --components-button-translucent_active_background-color_light_button: var(--background-opacity-translucent_active_background-color_light);
+  --components-constructor-constructor_background-color: #eae9ee;
+  --components-constructor-simplifiedconstructor_background-color: #eceaf5;
+  --only-mobile-flatindicatorcolor: #0000001a;
+  --only-mobile-flatindicatoractivecolor: #00000099;
+  --components-button-outlined-same-border-secondary_outlined-same_border-color_button: color-mix(in srgb, var(--extra-brand_color) 40%, transparent);
+  --components-button-outlined-same-border-secondary_outlined-same_hover-border-color_button: var(--extra-brand_color);
+  --helper-button-brand_background-color: #0085f20d;
+  --components-button-outlined-same-border-primary_outlined-same_border-color_button: color-mix(in srgb, var(--background-contrast-primary_color) 35%, transparent);
+  --components-button-outlined-same-border-success_outlined-same_border-color_button: color-mix(in srgb, var(--background-contrast-success_color) 35%, transparent);
+  --components-button-outlined-same-border-danger_outlined-same_border-color_button: color-mix(in srgb, var(--background-contrast-danger_color) 35%, transparent);
+  --components-button-outlined-same-border-warning_outlined-same_border-color_button: color-mix(in srgb, var(--background-contrast-warning_color) 35%, transparent);
+  --components-button-outlined-same-border-info_outlined-same_border-color_button: color-mix(in srgb, var(--background-contrast-info_color) 35%, transparent);
+  --components-decorator-text-color_decoratorhighlight: #000000;
+  --components-keyboard-panel_background-color_keyboard_view: var(--background-unaccented_background-color);
+  --components-heading-default_text-color_heading: var(--text-text-color);
+  --components-button-outlined-same-border-primary_outlined-same_hover-border-color_button: var(--border-primary_hover_border-color);
+  --components-button-outlined-same-border-danger_outlined-same_hover-border-color_button: var(--border-danger_hover_border-color);
+  --components-button-outlined-same-border-success_outlined-same_hover-border-color_button: var(--border-success_hover_border-color);
+  --components-button-outlined-same-border-warning_outlined-same_hover-border-color_button: var(--border-warning_hover_border-color);
+  --components-button-outlined-same-border-info_outlined-same_hover-border-color_button: var(--border-info_hover_border-color);
+  --extra-unread_default_text-color: var(--text-text-color);
+  --components-list-grouping_expander_hover_text-color_list: var(--text-label_hover_text-color);
+  --components-toggle-text-color_switcher: var(--text-label_text-color);
+  --components-toggle-selected_text-color_switcher: var(--text-text-color);
+  --extra-brand_hover_color: #0b78d0;
+  --extra-brand_active_color: #106cb7;
+  --helper-popuptemplate-bordergradientstyle_danger: #f86a6259;
+  --helper-popuptemplate-bordergradientstyle_warning: #f8c66259;
+  --helper-popuptemplate-bordergradientstyle_secondary: #5292dc59;
+  --helper-popuptemplate-bordergradientstyle_success: #50ce6859;
+  --helper-popuptemplate-bordergradientstyle_secondary_end: #5292dc00;
+  --helper-popuptemplate-bordergradientstyle_danger_end: #f86a6200;
+  --helper-popuptemplate-bordergradientstyle_success_end: #50ce6800;
+  --helper-popuptemplate-bordergradientstyle_warning_end: #f8c66200;
+  --helper-popuptemplate-infobox_gradient_color_secondary_start: var(--background-secondary_background-color);
+  --helper-popuptemplate-infobox_gradient_color_secondary_end: #f5faff00;
+  --helper-popuptemplate-infobox_gradient_color_danger_start: var(--background-danger_background-color);
+  --helper-popuptemplate-infobox_gradient_color_danger_end: #fff7f700;
+  --helper-popuptemplate-infobox_gradient_color_success_start: var(--background-success_background-color);
+  --helper-popuptemplate-infobox_gradient_color_success_end: #f7fff800;
+  --helper-popuptemplate-infobox_gradient_color_warning_start: var(--background-warning_background-color);
+  --helper-popuptemplate-infobox_gradient_color_warning_end: #fffcf700;
+  --helper-searchhints-gradint_color-searchhints_start: #0085f212;
+  --helper-searchhints-gradint_color-searchhints_end: #0085f200;
+  --components-popuptemplate-secondary_marker_color: #0c94ff;
+  --components-heading-default_hover_text-color_heading: var(--text-hover_text-color);
+  --offset-offset_3xs: 2px;
+  --border-radius-border-radius_3xs: 2px;
+  --inline_height-inline_height_xs: 16px;
+  --inline_height-inline_height_s: 20px;
+  --inline_height-inline_height_m: 24px;
+  --inline_height-inline_height_l: 28px;
+  --inline_height-inline_height_xl: 32px;
+  --inline_height-inline_height_2xl: 36px;
+  --inline_height-inline_height_3xl: 40px;
+  --inline_height-inline_height_4xl: 44px;
+  --inline_height-inline_height_5xl: 48px;
+  --inline_height-inline_height_default: var(--inline_height-inline_height_m);
+  --offset-offset_2xs: 4px;
+  --offset-offset_xs: 6px;
+  --offset-offset_s: 8px;
+  --offset-offset_st: 10px;
+  --offset-offset_m: 12px;
+  --offset-offset_l: 16px;
+  --offset-offset_xl: 20px;
+  --offset-offset_2xl: 24px;
+  --offset-offset_3xl: 28px;
+  --border-radius-border-radius_2xs: 4px;
+  --border-radius-border-radius_xs: 6px;
+  --border-radius-border-radius_s: 8px;
+  --border-radius-border-radius_m: 12px;
+  --border-radius-border-radius_l: 16px;
+  --border-radius-border-radius_xl: 20px;
+  --border-radius-border-radius_2xl: 24px;
+  --border-radius-border-radius_3xl: 28px;
+  --size_image-size_xs_image: 16px;
+  --size_image-size_s_image: 24px;
+  --size_image-size_m_image: 32px;
+  --size_image-size_mt_image: 36px;
+  --size_image-size_l_image: 40px;
+  --size_image-size_xl_image: 48px;
+  --size_image-size_xlt_image: 56px;
+  --size_image-size_2xl_image: 64px;
+  --size_image-size_3xl_image: 72px;
+  --size_image-size_4xl_image: 96px;
+  --size_image-size_5xl_image: 144px;
+  --size_image-size_6xl_image: 190px;
+  --size_image-size_7xl_image: 300px;
+  --size_image-border-radius-border-radius_s_image: 4px;
+  --size_image-border-radius-border-radius_m_image: 8px;
+  --components-list-item_padding-top_s_list: 3px;
+  --components-list-item_padding-top_l_list: 7px;
+  --components-list-item_padding-bottom_s_list: 3px;
+  --components-list-item_padding-bottom_l_list: 6px;
+  --components-grid-item_padding-top_s_grid: var(--offset-offset_2xs);
+  --components-grid-item_padding-top_l_grid: 7px;
+  --components-grid-item_padding-bottom_s_grid: 3px;
+  --components-grid-item_padding-bottom_l_grid: var(--offset-offset_xs);
+  --components-toggle-checkbox-height_checkbox: var(--inline_height-inline_height_m);
+  --components-popup-dialog-header-min-height_dialog: 44px;
+  --components-popup-inline_height_closebutton: var(--inline_height-inline_height_m);
+  --components-popup-dialog-close-link-button_offset-top_dialog: 10px;
+  --components-popup-dialog-header_padding-left_dialog: var(--offset-offset_m);
+  --components-popup-dialog-header_caption_offset-right_dialog: var(--offset-offset_m);
+  --components-popup-marker_width_popup: 40px;
+  --components-popup-marker_height_popup: 3px;
+  --components-popup-confirmation-content_padding_confirmation: var(--offset-offset_2xl);
+  --components-popup-confirmation-footer-content_padding_-confirmation: var(--offset-offset_2xl);
+  --inline_height-inline_height_8xs: 0;
+  --inline_height-inline_height_7xs: 0;
+  --inline_height-inline_height_6xs: 0;
+  --inline_height-inline_height_5xs: 0;
+  --inline_height-inline_height_4xs: 0;
+  --inline_height-inline_height_3xs: 0;
+  --inline_height-inline_height_2xs: 0;
+  --offset-outer_padding: var(--offset-offset_l);
+  --components-keyboard-item_size_keyboard_view_m: 44px;
+  --components-keyboard-item_size_keyboard_view_s: 40px;
+  --components-keyboard-item_size_keyboard_view_l: 75px;
+  --components-keyboard-item_border-radius_keyboard_view: 10px;
+  --components-keyboard-item_offset_keyboard_view_s: 6px;
+  --components-button-border-radius_button: 100px;
+  --components-scrollbar-padding_scrollbar: var(--offset-offset_3xs);
+  --components-toggle-radiogroup-marker-box_size_radio: var(--components-toggle-switcher-marker_size_switcher);
+  --components-toggle-radiogroup-padding-vertical_radiogroup: 3px;
+  --components-toggle-switcher-marker_size_switcher: 12px;
+  --components-toggle-switcher-width_switcher: 24px;
+  --components-toggle-switcher-height_horizontal_switcher: 16px;
+  --components-toggle-switcher-border-radius_switcher: 100px;
+  --components-toggle-switcher-width_switcher-small: 20px;
+  --components-toggle-switcher-height_horizontal_switcher-small: 8px;
+  --components-toggle-switcher-width_switcher-big: 48px;
+  --components-toggle-switcher-height_horizontal_-switcher-big: 32px;
+  --components-toggle-switcher-marker_big-size_switcher: 24px;
+  --components-toggle-switcher-caption_height_switcher: var(--inline_height-inline_height_m);
+  --offset-none: 0;
+  --components-toggle-radiogroup-item_height_radiogroup: var(--inline_height-inline_height_m);
+  --components-button-padding-horizontal_m_button: var(--offset-offset_m);
+  --components-button-padding-horizontal_xl_button: var(--offset-offset_l);
+  --components-button-padding-horizontal_5xl_button: var(--offset-offset_2xl);
+  --components-button-padding-horizontal_-default_button: var(--offset-offset_m);
+  --components-toggle-checkbox-marker-box_size_checkbox: 13px;
+  --components-toggle-checkbox-padding-vertical_checkbox: 3px;
+  --components-toggle-checkbox-true_marker_padding-top_checkbox: 1px;
+  --icon-icon_size-icon-size_2xs: 12px;
+  --icon-icon_size-icon-size_xs: 14px;
+  --icon-icon_size-icon-size_s: 16px;
+  --icon-icon_size-icon-size_st: 20px;
+  --icon-icon_size-icon-size_m: 24px;
+  --icon-icon_size-icon-size_l: 32px;
+  --icon-icon_size-icon-size_xl: 0;
+  --icon-icon_size-icon-size_2xl: 0;
+  --icon-icon_size-icon-size_3xl: 0;
+  --icon-icon_size-icon-size_4xl: 0;
+  --icon-icon_size-icon-size_5xl: 0;
+  --icon-icon_size-icon-size_6xl: 0;
+  --icon-icon_size-icon-size_7xl: 0;
+  --components-toggle-checkbox-text_line-height_checkbox: 18px;
+  --components-button-border-radius_togglebutton_pushbutton: 2px;
+  --components-button-bigseparator-height_s_bigseparator: 8px;
+  --components-button-bigseparator-width_s_bigseparator: 28px;
+  --components-button-bigseparator-height_m_-bigseparator: 10px;
+  --components-button-bigseparator-width_m_bigseparator: 32px;
+  --components-button-bigseparator-height_l_bigseparator: 20px;
+  --components-button-bigseparator-width_l_bigseparator: 40px;
+  --components-button-bigseparator-border-radius_-bigseparator: 100px;
+  --components-button-icon-offset_button: var(--offset-offset_2xs);
+  --components-tabs-marker_thickness_tabs: 3px;
+  --components-popup-menu-grouping_padding-horizontal_menu: var(--offset-offset_l);
+  --components-popup-menu-item_height_menu: 32px;
+  --components-popup-menu-header_min-height_sticky: 28px;
+  --components-popup-menu-offset-right_itemactions: var(--offset-offset_xs);
+  --components-popup-menu-item_padding-top_menu: var(--offset-offset_xs);
+  --components-popup-menu-item_padding-bottom_menu: var(--offset-offset_xs);
+  --components-popup-menu-righttemplate_separator_thickness_menu: 2px;
+  --components-popup-dialog-border-radius_dialog: var(--border-radius-border-radius_s);
+  --components-breadcrumbs-height_breadcrumbsview: var(--inline_height-inline_height_default);
+  --components-invalid_padding-horizontal: var(--offset-offset_xs);
+  --components-invalid_padding-vertical: 0;
+  --components-button-closebutton-icon_size-closebutton: 12px;
+  --components-list-master-master_item_padding-top_list: 4px;
+  --components-list-master-master_item_padding-bottom_list: 3px;
+  --components-list-master-master_item_min-height: 31px;
+  --components-grid-cell_min-height_grid: 31px;
+  --font-font-size-font-size_3xs: 10px;
+  --font-font-size-font-size_2xs: 11px;
+  --font-font-size-font-size_xs: 12px;
+  --font-font-size-font-size_s: 13px;
+  --font-font-size-font-size_m: 14px;
+  --font-font-size-font-size_l: 15px;
+  --font-font-size-font-size_xl: 16px;
+  --font-font-size-font-size_2xl: 17px;
+  --font-font-size-font-size_3xl: 18px;
+  --font-font-size-font-size_4xl: 20px;
+  --font-font-size-font-size_5xl: 24px;
+  --font-font-size-font-size_6xl: 28px;
+  --font-font-size-font-size_7xl: 32px;
+  --font-font-size-font-size_8xl: 36px;
+  --font-font-size-font-size_default: var(--font-font-size-font-size_m);
+  --font-font-family-default: "Inter";
+  --icon-font-family-2xs_icon_font-family: "cbuc-icons";
+  --icon-font-family-xs_icon_font-family: "cbuc-icons";
+  --icon-font-family-s_icon_font-family: "cbuc-icons";
+  --icon-font-family-m_icon_font-family: "cbuc-icons24";
+  --icon-font-family-l_icon_font-family: "cbuc-icons";
+  --components-popup-infobox-font-size_infobox: var(--font-font-size-font-size_l);
+  --components-popup-confirmation-message_font-size_confirmation: var(--font-font-size-font-size_3xl);
+  --components-button-font-size_m_button: var(--font-font-size-font-size_m);
+  --components-button-font-size_m_button_link: var(--components-button-font-size_m_button);
+  --components-input-padding-horizontal_inputtext: var(--offset-offset_2xs);
+  --components-input-font-size-font-size_xs_input: var(--font-font-size-font-size_xs);
+  --components-input-font-size-font-size_s_input: var(--font-font-size-font-size_s);
+  --components-input-font-size-font-size_m_input: var(--font-font-size-font-size_m);
+  --font-font-weight-regular: 400;
+  --font-font-weight-bold: 600;
+  --components-popup-menu-item_border-radius: 16px;
+  --components-button-closebutton-inline_height-closebutton: var(--inline_height-inline_height_l);
+  --components-popup-menu-item_inline_height-text: 24px;
+  --components-popup-dialog-header-min-height_size-l_dialog: 56px;
+  --components-list-group-grouping_expander_font-size_list: var(--font-font-size-font-size_xs);
+  --components-list-group-grouping_expander_padding-right_list: var(--offset-offset_2xs);
+  --components-list-group-grouping_separator_thickness_list: 1px;
+  --components-list-group-grouping_height_list: var(--inline_height-inline_height_s);
+  --components-list-group-grouping_expander_padding-left_list: var(--offset-offset_2xs);
+  --font-line-height-line-height_3xs: 16px;
+  --font-line-height-line-height_2xs: 17px;
+  --font-line-height-line-height_xs: 17px;
+  --font-line-height-line-height_s: 18px;
+  --font-line-height-line-height_m: 18px;
+  --font-line-height-line-height_l: 19px;
+  --font-line-height-line-height_xl: 19px;
+  --font-line-height-line-height_2xl: 20px;
+  --font-line-height-line-height_3xl: 21px;
+  --font-line-height-line-height_4xl: 24px;
+  --font-line-height-line-height_5xl: 29px;
+  --font-line-height-line-height_6xl: 34px;
+  --font-line-height-line-height_7xl: 39px;
+  --font-line-height-line-height_8xl: 44px;
+  --inline_height-inline_height_mt: 26px;
+  --components-search-inline_height_default_searchinput: var(--inline_height-inline_height_mt);
+  --components-keyboard-item_offset_keyboard_view_l: 10px;
+  --components-popup-dialog-content_width_a_dialog: 200px;
+  --components-popup-dialog-content_width_b_dialog: 250px;
+  --components-popup-dialog-content_width_c_dialog: 300px;
+  --components-popup-dialog-content_width_d_dialog: 350px;
+  --components-popup-dialog-content_width_e_dialog: 400px;
+  --components-popup-dialog-content_width_f_dialog: 450px;
+  --components-popup-dialog-content_width_g_dialog: 500px;
+  --components-popup-dialog-content_width_h_dialog: 550px;
+  --components-popup-dialog-content_width_i_dialog: 600px;
+  --components-popup-dialog-content_width_j_dialog: 650px;
+  --components-popup-dialog-content_width_k_dialog: 700px;
+  --components-popup-dialog-content_width_m_dialog: 800px;
+  --components-popup-dialog-content_width_l_dialog: 750px;
+  --air-air_m: 5px;
+  --air-air_l: 9px;
+  --components-input-padding-vertical_inputarea: 3px;
+  --components-input-tag-size: 8px;
+  --components-input-dash_length_daterangeinput: 5px;
+  --components-toggle-checkbox-offset-right_checkbox: 3px;
+  --components-slider-marker_s_size_slider: 14px;
+  --components-slider-marker_l_size_slider: 24px;
+  --components-slider-track_thickness_slider: 2px;
+  --components-slider-track_thickness_slider_m: 4px;
+  --components-slider-tick_height_slider: 6px;
+  --size_image-size_xst_image: 20px;
+  --components-loader-spinner_l_size_loadingindicator: 32px;
+  --components-loader-spinner_s_size_loadingindicator: 16px;
+  --components-loader-content_l_padding_loadingindicator: var(--offset-offset_s);
+  --components-loader-font-size_loadingindicator: var(--font-font-size-font-size_m);
+  --size_image-size_st_image: 0;
+  --blur-shadow-blur_a2: 46px;
+  --blur-shadow-blur_a: 15px;
+  --color-shadow-color_a: #0000001f;
+  --blur-shadow-blur_b: 8px;
+  --color-shadow-color_b: #00000024;
+  --blur-shadow-blur_c: 8px;
+  --color-shadow-color_c: #0000000f;
+  --blur-shadow-blur_d: 6px;
+  --color-shadow-color_d: #0000001a;
+  --components-infobox-shadow-blur_infobox1: 12px;
+  --components-infobox-shadow-blur_infobox2: 6px;
+  --components-infobox-shadow-color_infobox: #00000029;
+  --components-stack-box-shadow_stack_offset_first: -6px;
+  --components-stack-box-shadow_stack_blur_first: 22px;
+  --components-stack-box-shadow_stack_color_first: #0000001c;
+  --components-stack-box-shadow_stack_offset_second: -2px;
+  --components-stack-box-shadow_stack_blur_second: 8px;
+  --components-stack-box-shadow_stack_color_second: #00000005;
+  --components-slidingpanel-box-shadow_slidingpanel_blur: 5px;
+  --components-slidingpanel-box-shadow_slidingpanel_color: #00000066;
+  --components-button-shadow-color_button: #ffffff00;
+  --components-button-shadow-blur_button: 0;
+}
+/*!
+ * checkbox — чекбокс (Figma nuC4KFMiS36uDWDUp9wKGl, component set «checkbox» 14613:12425).
+ * Свойства: viewMode → .checkbox--outlined / --filled / --ghost, resetValue → .checkbox--reset (только с outlined),
+ * captionPosition=start → .checkbox--caption-start; value → :checked, triState → :indeterminate / .is-indeterminate;
+ * _hover / readOnly → .is-hover / .is-readonly (и :hover / :disabled). captionTemplate=icon в кит не входит.
+ * Цвета и размеры — токены ui-kit (tokens.css подключается раньше).
+ * https://github.com/MarieSmi/ui-kit/tree/main/components/checkbox
+ *
+ * Устройство: квадрат .checkbox__box — фон, рамка (::before) и маркер (::after). Рамка и маркер — маски из
+ * векторов макета, цвет у них — фон слоя, поэтому они красятся токенами. Вид и значение задают переменные
+ * --cb-*-r (покой) и --cb-*-h (наведение) на .checkbox, правило наведения выбирает нужную.
+ */
+
+.checkbox {
+  /* Векторы макета в квадрате 13×13: растягиваются на размер квадрата — нет токена */
+  --cb-ring-full: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill-rule='evenodd' d='M0 4.33333C0 1.9401 1.9401 0 4.33333 0H8.66667C11.0599 0 13 1.9401 13 4.33333V8.66667C13 11.0599 11.0599 13 8.66667 13H4.33333C1.9401 13 0 11.0599 0 8.66667V4.33333ZM1.08333 4.33333C1.08333 2.53841 2.53841 1.08333 4.33333 1.08333H8.66667C10.4616 1.08333 11.9167 2.53841 11.9167 4.33333V8.66667C11.9167 10.4616 10.4616 11.9167 8.66667 11.9167H4.33333C2.53841 11.9167 1.08333 10.4616 1.08333 8.66667V4.33333Z'/%3E%3C/svg%3E");
+  --cb-ring-gap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill-rule='evenodd' d='M8.66667 0.541667C8.66667 0.242515 8.42415 0 8.125 0H4.33333C1.9401 0 0 1.9401 0 4.33333V8.66667C0 11.0599 1.9401 13 4.33333 13H8.66667C11.0599 13 13 11.0599 13 8.66667V8.125C13 7.82585 12.7574 7.58333 12.4583 7.58333C12.1592 7.58333 11.9167 7.82585 11.9167 8.125V8.66667C11.9167 10.4616 10.4616 11.9167 8.66667 11.9167H4.33333C2.53841 11.9167 1.08333 10.4616 1.08333 8.66667V4.33333C1.08333 2.53841 2.53841 1.08333 4.33333 1.08333H8.125C8.42415 1.08333 8.66667 0.840818 8.66667 0.541667Z'/%3E%3C/svg%3E");
+  --cb-ring-readonly: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Crect x='1.8846' y='1.8846' width='9.2308' height='9.2308' rx='3.0769' fill='none' stroke='black' stroke-width='.7692'/%3E%3C/svg%3E");
+  --cb-mark-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath d='M11.3049 1.60781C11.5494 1.30818 11.9916 1.2632 12.2918 1.50722C12.5919 1.75134 12.6369 2.19285 12.3925 2.49258L6.50718 9.70937C6.19342 10.0939 5.60804 10.1038 5.28159 9.72988L3.17276 7.31386C2.91832 7.02244 2.94836 6.57961 3.24025 6.32558C3.53214 6.07171 3.97474 6.10257 4.22913 6.39394L5.86944 8.27285L11.3049 1.60781Z'/%3E%3C/svg%3E");
+  --cb-mark-square: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath d='M7.66667 3H5.33333C4.04467 3 3 4.04467 3 5.33333V7.66667C3 8.95533 4.04467 10 5.33333 10H7.66667C8.95533 10 10 8.95533 10 7.66667V5.33333C10 4.04467 8.95533 3 7.66667 3Z'/%3E%3C/svg%3E");
+  --cb-none: linear-gradient(transparent, transparent); /* пустая маска: слой не виден; mask: none показал бы слой целиком */
+
+  /* Покой и наведение: outlined без значения */
+  --cb-bg-r: var(--components-toggle-marker-box_background-color_checkbox);
+  --cb-bg-h: var(--cb-bg-r);
+  --cb-bd-r: var(--border-unaccented_border-color);
+  --cb-bd-h: var(--border-unaccented_hover_border-color);
+  --cb-ring: var(--cb-ring-full);
+  --cb-mark: var(--cb-none);
+  --cb-mk: var(--extra-marker_color);
+  --cb-mo: 1;
+  --cb-fg: var(--text-text-color);
+  --cb-bg: var(--cb-bg-r);
+  --cb-bd: var(--cb-bd-r);
+
+  position: relative; box-sizing: border-box;
+  display: inline-flex; align-items: flex-start; vertical-align: top;
+  min-height: var(--components-toggle-checkbox-height_checkbox); max-width: 100%;
+  font-family: var(--font-font-family-default), sans-serif; /* шрифт Inter подключает проект */
+  font-size: var(--font-font-size-font-size_m); font-weight: var(--font-font-weight-regular); line-height: normal;
+  letter-spacing: -.0141em; /* −1.41 % из макета — нет токена */
+  color: var(--cb-fg);
+  cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.checkbox--caption-start { flex-direction: row-reverse; }
+
+/* Настоящий input: невидим, но остаётся в фокусе и в форме */
+.checkbox__input {
+  position: absolute; left: 0; top: 0; width: 1px; height: 1px; margin: 0; padding: 0;
+  opacity: 0; pointer-events: none;
+}
+
+/* Квадрат: в Figma — _checkbox__size, отступы слева 4 и справа 3, снизу 6 */
+.checkbox__box {
+  --cb-size: var(--components-toggle-checkbox-marker-box_size_checkbox);
+  position: relative; flex: none; align-self: flex-end;
+  width: var(--cb-size); height: var(--cb-size);
+  margin: 0 var(--components-toggle-checkbox-padding-vertical_checkbox) 6px var(--offset-offset_2xs); /* снизу 6px — нет токена */
+  border-radius: calc(var(--cb-size) / 3); /* скругление 1/3 квадрата, как в векторе макета — нет токена */
+  background: var(--cb-bg);
+}
+.checkbox__box::before, .checkbox__box::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat;
+}
+.checkbox__box::before { --m: var(--cb-ring); background: var(--cb-bd); }
+.checkbox__box::after { --m: var(--cb-mark); background: var(--cb-mk); opacity: var(--cb-mo); }
+
+.checkbox__caption {
+  min-width: 0; padding: var(--offset-offset_3xs) 0;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+
+/* Фокус: в макете нет — обводка браузера вокруг квадрата, как у обычного чекбокса */
+.checkbox__input:focus-visible + .checkbox__box { outline: auto; outline-offset: 1px; } /* 1px — нет токена */
+
+/* ---------- Вид (viewMode, resetValue) ---------- */
+.checkbox--ghost { --cb-bg-r: transparent; }
+.checkbox--reset {
+  --cb-bg-r: var(--background-contrast-pale_color);
+  --cb-bg-h: var(--background-contrast-pale_hover_color);
+  --cb-ring: var(--cb-none);
+}
+
+/* ---------- Значение: value=true ---------- */
+.checkbox:has(> .checkbox__input:checked) { --cb-ring: var(--cb-ring-gap); --cb-mark: var(--cb-mark-check); }
+.checkbox--filled:has(> .checkbox__input:checked) {
+  --cb-bg-r: var(--background-contrast-primary_color);
+  --cb-bg-h: var(--background-contrast-primary_hover_color);
+  --cb-bd-r: var(--background-contrast-primary_color);
+  --cb-bd-h: var(--background-contrast-primary_hover_color);
+  --cb-ring: var(--cb-ring-full);
+  --cb-mk: var(--background-background-color);
+}
+.checkbox--reset:has(> .checkbox__input:checked) {
+  --cb-bg-r: var(--background-same-primary_active_same_background-color);
+  --cb-bg-h: var(--background-same-primary_hover_same_background-color);
+  --cb-ring: var(--cb-none);
+}
+
+/* ---------- Третье состояние: triState=true (маркер — квадрат) ---------- */
+.checkbox:is(:has(> .checkbox__input:indeterminate), .is-indeterminate) {
+  --cb-ring: var(--cb-ring-full); --cb-mark: var(--cb-mark-square);
+  --cb-mo: .55; /* прозрачность маркера 55 % из макета — нет токена */
+}
+.checkbox--filled:is(:has(> .checkbox__input:indeterminate), .is-indeterminate) {
+  --cb-bg-r: var(--background-contrast-primary_color);
+  --cb-bg-h: var(--background-contrast-primary_hover_color);
+  --cb-bd-r: var(--background-contrast-primary_color);
+  --cb-bd-h: var(--background-contrast-primary_hover_color);
+  --cb-mk: var(--background-background-color);
+  --cb-mo: 1;
+}
+.checkbox--reset:is(:has(> .checkbox__input:indeterminate), .is-indeterminate) {
+  --cb-bg-r: var(--background-same-primary_active_same_background-color);
+  --cb-bg-h: var(--background-same-primary_hover_same_background-color);
+  --cb-ring: var(--cb-none);
+  --cb-mo: 1;
+}
+
+/* ---------- Наведение: _hover=true ---------- */
+.checkbox:is(:hover, .is-hover) { --cb-bg: var(--cb-bg-h); --cb-bd: var(--cb-bd-h); }
+
+/* ---------- readOnly=true: в макете только у outlined ---------- */
+.checkbox--outlined:not(.checkbox--reset):is(:has(> .checkbox__input:disabled), .is-readonly) {
+  --cb-bg: transparent;
+  --cb-bd: var(--border-readonly_border-color);
+  --cb-ring: var(--cb-ring-readonly);
+  --cb-fg: var(--text-readonly_text-color);
+  cursor: default;
+}
+/* Со значением в макете остаётся только маркер, а подпись — обычного цвета */
+.checkbox--outlined:not(.checkbox--reset):is(:has(> .checkbox__input:disabled), .is-readonly):is(:has(> .checkbox__input:checked), :has(> .checkbox__input:indeterminate), .is-indeterminate) {
+  --cb-ring: var(--cb-none);
+  --cb-fg: var(--text-text-color);
+}
+
+/* Figma: https://www.figma.com/design/VN4mmF4SyNlVItzbIz5H2u?node-id=90267-61739 */
+.ui-menu {
+  box-sizing: border-box;
+  inline-size: var(--ui-menu-width, max-content);
+  max-inline-size: calc(100% - var(--offset-offset_2xl));
+  padding: var(--offset-offset_m) var(--offset-offset_s) var(--offset-offset_s);
+  overflow: visible;
+  border: 0;
+  border-radius: var(--border-radius-border-radius_s);
+  background: var(--components-popuptemplate-background-color_sticky);
+  color: var(--text-text-color);
+  box-shadow: 0 0 var(--blur-shadow-blur_a) var(--color-shadow-color_a);
+  font-family: var(--font-font-family-default), sans-serif;
+}
+
+.ui-menu--header {
+  padding-block: var(--offset-offset_s) var(--offset-offset_m);
+}
+
+.ui-menu__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--offset-offset_xs);
+  min-block-size: var(--components-popup-menu-header_min-height_sticky);
+  padding-inline-start: var(--offset-offset_m);
+  margin-block-end: var(--offset-offset_xs);
+}
+
+.ui-menu__title {
+  color: var(--text-label_text-color);
+  font-size: 14px; /* нет токена */
+  text-transform: uppercase;
+}
+
+.ui-menu__list {
+  display: grid;
+  gap: var(--offset-offset_xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ui-menu__item {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--components-popup-menu-item_height_menu);
+  border: 0;
+  border-radius: var(--components-popup-menu-item_border-radius);
+  padding: 0 var(--offset-offset_m);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--font-font-size-font-size_xl);
+  text-align: start;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.ui-menu__item:is(:hover, .is-hover) {
+  background: var(--ui-menu-item-hover, var(--components-dropdownpopup-item_hover_background-color_menu));
+}
+
+.ui-menu__choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ui-menu__choice > .checkbox__box {
+  align-self: center;
+  margin: 0 var(--offset-offset_3xs) 0 0;
+}
+
+.ui-menu__choice > .checkbox__caption,
+.ui-menu__choice-text {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ui-menu__choice.checkbox:not(:hover, .is-hover, :has(:checked, :focus-visible)) > .checkbox__box {
+  visibility: hidden;
+}
+
+.ui-menu__radio {
+  position: absolute;
+  opacity: 0;
+}
+
+.ui-menu__choice:has(.ui-menu__radio:focus-visible) {
+  outline: auto;
+}
+
+.ui-menu__radio-marker {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: calc(var(--offset-offset_m) + var(--offset-offset_3xs));
+}
+
+.ui-menu__radio-marker::before {
+  content: "";
+  inline-size: 6px; /* нет токена */
+  block-size: 6px; /* нет токена */
+  border-radius: 50%;
+}
+
+.ui-menu__choice:is(:hover, .is-hover) .ui-menu__radio-marker::before {
+  background: var(--background-background-color);
+}
+
+.ui-menu__radio:checked ~ .ui-menu__radio-marker::before {
+  background: var(--extra-marker_color);
+}
+
+.ui-menu__choice-icon {
+  flex: none;
+  margin-inline-end: var(--components-button-icon-offset_button);
+  color: var(--icon-secondary_icon-color);
+  font-family: var(--icon-font-family-s_icon_font-family);
+  font-size: var(--icon-icon_size-icon-size_s);
+}
+
+.ui-menu__choice--icon .ui-menu__radio-marker {
+  margin-inline-start: auto;
+  padding-inline-start: var(--offset-offset_st);
+}
+
+.ui-menu__list .ui-menu__list {
+  margin-block-start: var(--offset-offset_xs);
+}
+
+.ui-menu__list .ui-menu__list .ui-menu__item {
+  padding-inline-start: calc(var(--offset-offset_m) + 20px); /* нет токена для уровня вложенности */
+}
+
+.ui-menu__footer {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--components-popup-menu-item_height_menu);
+  margin-block-start: var(--offset-offset_xs);
+  padding-inline: var(--offset-offset_m);
+}
+
+.ui-menu__external-close {
+  position: absolute;
+  inset-block-start: var(--offset-offset_s);
+  inset-inline-end: 0;
+  translate: 50%;
+}
+
+.ui-menu__external-close:dir(rtl) {
+  translate: -50%;
+}
+
+.ui-menu__external-close.ui-menu__external-actions {
+  display: flex;
+  inset-inline-end: calc(var(--inline_height-inline_height_l) / -2);
+  translate: none;
+  border-radius: var(--inline_height-inline_height_l);
+  background: var(--background-opacity-translucent_background-color);
+}
+
+.ui-menu__external-actions > .close-button {
+  --clb-bg-r: transparent;
+}
+
+.ui-menu__save.btn {
+  inline-size: var(--inline_height-inline_height_l);
+  block-size: var(--inline_height-inline_height_l);
+  padding: 0;
+  border-radius: 50%;
+  color: var(--icon-contrast_icon-color);
+}
+
+.ui-menu__save .btn__icon {
+  font-size: var(--icon-icon_size-icon-size_s);
+}
+
+.ui-menu__save[hidden] {
+  display: none;
+}
+
+/*!
+ * close-button — кнопка закрытия окна или панели (крестик).
+ * Перенесена из кода Saby: Controls/extButtons:CloseButton (_CloseButton.less, CloseButton.tsx).
+ * Figma: component set «close/closeButton» библиотеки «⚙️ Default components» (nuC4KFMiS36uDWDUp9wKGl),
+ * ключ 8514357ba189f7dc239ccd8cce495173b10c8c99. Свойства и состояния взяты из кода, с макетом не сверялись.
+ * viewMode → .close-button--tool-button (по умолчанию) / --link-button / --functional-button / --external /
+ * --external-wide; size → .close-button--size-s / -m (по умолчанию) / -l; отступ справа → .close-button--offset;
+ * наведение и нажатие → .is-hover / .is-active (и :hover / :active).
+ * Крестик рисует сам компонент (маска на ::before), разметка — пустая кнопка с aria-label.
+ * Цвета и размеры — токены ui-kit (tokens.css подключается раньше).
+ * https://github.com/MarieSmi/ui-kit/tree/main/components/close-button
+ *
+ * Устройство: вид задаёт фон покоя, наведения и нажатия (--clb-bg-r / -h / -a) и цвет крестика (--clb-ic-r / -h),
+ * правила состояний внизу выбирают нужные.
+ */
+
+/* ---------- Основа: toolButton, размер m ---------- */
+.close-button {
+  --clb-size: var(--inline_height-inline_height_l);
+  --clb-icon: var(--components-button-closebutton-icon_size-closebutton);
+  --clb-bg-r: transparent;
+  --clb-bg-h: var(--background-contrast-pale_color);
+  --clb-bg-a: var(--background-contrast-pale_hover_color);
+  --clb-ic-r: var(--icon-secondary_icon-color);
+  --clb-ic-h: var(--icon-secondary_hover_icon-color);
+
+  box-sizing: border-box; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: var(--clb-size); height: var(--clb-size); margin: 0; padding: 0; border: 0;
+  border-radius: var(--components-button-border-radius_button);
+  color: var(--clb-ic-r);
+  background: var(--clb-bg-r);
+  cursor: pointer; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Крестик — путь из CloseButton.tsx в квадрате 12×12, растянут на размер из токена */
+.close-button::before {
+  content: ""; flex: none; width: var(--clb-icon); height: var(--clb-icon); background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M11.7917 10.875C11.9306 10.9861 12 11.1389 12 11.3333C12 11.5278 11.9306 11.6806 11.7917 11.7917C11.7361 11.875 11.6667 11.9306 11.5833 11.9583C11.5 11.9861 11.4167 12 11.3333 12C11.25 12 11.1667 11.9861 11.0833 11.9583C11 11.9306 10.9306 11.875 10.875 11.7917L6 6.95833L1.125 11.7917C1.06944 11.875 1 11.9306 0.916667 11.9583C0.833333 11.9861 0.75 12 0.666667 12C0.583333 12 0.5 11.9861 0.416667 11.9583C0.333333 11.9306 0.263889 11.875 0.208333 11.7917C0.0694444 11.6806 0 11.5278 0 11.3333C0 11.1389 0.0694444 10.9861 0.208333 10.875L5.04167 6L0.208333 1.125C0.0694444 1.01389 0 0.861111 0 0.666667C0 0.472222 0.0694444 0.319444 0.208333 0.208333C0.319444 0.0694444 0.472222 0 0.666667 0C0.861111 0 1.01389 0.0694444 1.125 0.208333L6 5.04167L10.875 0.208333C10.9861 0.0694444 11.1389 0 11.3333 0C11.5278 0 11.6806 0.0694444 11.7917 0.208333C11.9306 0.319444 12 0.472222 12 0.666667C12 0.861111 11.9306 1.01389 11.7917 1.125L6.95833 6L11.7917 10.875Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M11.7917 10.875C11.9306 10.9861 12 11.1389 12 11.3333C12 11.5278 11.9306 11.6806 11.7917 11.7917C11.7361 11.875 11.6667 11.9306 11.5833 11.9583C11.5 11.9861 11.4167 12 11.3333 12C11.25 12 11.1667 11.9861 11.0833 11.9583C11 11.9306 10.9306 11.875 10.875 11.7917L6 6.95833L1.125 11.7917C1.06944 11.875 1 11.9306 0.916667 11.9583C0.833333 11.9861 0.75 12 0.666667 12C0.583333 12 0.5 11.9861 0.416667 11.9583C0.333333 11.9306 0.263889 11.875 0.208333 11.7917C0.0694444 11.6806 0 11.5278 0 11.3333C0 11.1389 0.0694444 10.9861 0.208333 10.875L5.04167 6L0.208333 1.125C0.0694444 1.01389 0 0.861111 0 0.666667C0 0.472222 0.0694444 0.319444 0.208333 0.208333C0.319444 0.0694444 0.472222 0 0.666667 0C0.861111 0 1.01389 0.0694444 1.125 0.208333L6 5.04167L10.875 0.208333C10.9861 0.0694444 11.1389 0 11.3333 0C11.5278 0 11.6806 0.0694444 11.7917 0.208333C11.9306 0.319444 12 0.472222 12 0.666667C12 0.861111 11.9306 1.01389 11.7917 1.125L6.95833 6L11.7917 10.875Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ---------- Размер: площадь нажатия, крестик не меняется ---------- */
+.close-button--size-s { --clb-size: var(--inline_height-inline_height_m); }
+.close-button--size-m { --clb-size: var(--inline_height-inline_height_l); }
+.close-button--size-l { --clb-size: var(--inline_height-inline_height_xl); }
+
+/* ---------- Вид ---------- */
+/* linkButton (и link): без подложки, размер всегда s */
+.close-button.close-button--link-button {
+  --clb-size: var(--components-popup-inline_height_closebutton);
+  --clb-bg-h: transparent;
+  --clb-bg-a: transparent;
+}
+/* functionalButton: бледная подложка */
+.close-button--functional-button {
+  --clb-bg-r: var(--background-contrast-pale_color);
+  --clb-bg-h: var(--background-contrast-pale_hover_color);
+  --clb-bg-a: var(--background-contrast-pale_active_color);
+}
+/* external и externalWide: полупрозрачная подложка поверх картинки или снаружи окна, крестик белый */
+.close-button--external,
+.close-button--external-wide {
+  --clb-bg-r: var(--background-opacity-translucent_background-color);
+  --clb-bg-h: var(--background-opacity-translucent_hover_background-color);
+  --clb-bg-a: var(--background-opacity-translucent_active_background-color);
+  --clb-ic-r: var(--icon-contrast_icon-color);
+  --clb-ic-h: var(--icon-contrast_icon-color);
+}
+.close-button--external { border-radius: 50%; }
+/* externalWide: крестик прижат вправо, слева место под содержимое. В Saby ширина 100 % родителя, здесь её задаёт прототип */
+.close-button--external-wide {
+  justify-content: flex-end;
+  width: auto; min-width: calc(var(--inline_height-inline_height_l) * 2);
+  padding-right: calc((var(--inline_height-inline_height_l) - var(--clb-icon)) / 2);
+}
+
+/* ---------- Отступ справа (в Saby включён по умолчанию, здесь — классом) ---------- */
+.close-button--offset { margin-right: var(--offset-offset_s); }
+.close-button--functional-button.close-button--offset { margin-right: var(--air-air_m); }
+.close-button--external.close-button--offset,
+.close-button--external-wide.close-button--offset { margin-right: 0; }
+
+/* ---------- Состояния ---------- */
+.close-button:hover,
+.close-button.is-hover { color: var(--clb-ic-h); background: var(--clb-bg-h); }
+.close-button:active,
+.close-button.is-active { color: var(--clb-ic-h); background: var(--clb-bg-a); }
+/* Focus в коде Saby — общий класс платформы, в кит не перенесён: остаётся обводка браузера по :focus-visible */
+
+/*!
+ * button — кнопка (Figma nuC4KFMiS36uDWDUp9wKGl, страница «✅ Кнопки» 322:2761, секция «Базовые»).
+ * Вид — component set: filled 17890:2772, outlined 17890:183, same_outlined 25998:11229, same 22394:7808,
+ * ghost 17890:9751, link 17890:5961, square 17890:11474, translucent 17890:4742.
+ * Свойства: buttonStyle → .btn--style-*, inlineHeight → .btn--size-*, iconButton → .btn--icon,
+ * underlineVisible → .btn--underline; hover / press / readOnly → .is-hover / .is-active / .is-readonly
+ * (и :hover / :active / :disabled). Цвета и размеры — токены ui-kit (tokens.css подключается раньше).
+ * https://github.com/MarieSmi/ui-kit/tree/main/components/button
+ *
+ * Устройство: .btn--style-* задаёт палитру стиля (--s-*), вид (.btn--filled и др.) раскладывает её по
+ * состояниям (--btn-<свойство>-r / -h / -a: покой, наведение, нажатие; -ro: readOnly), правила состояний
+ * внизу выбирают нужный набор. Нажатие без своего значения берёт значение наведения, наведение — покоя.
+ */
+
+/* ---------- Основа и размеры (по умолчанию xl) ---------- */
+.btn {
+  --btn-h: var(--inline_height-inline_height_xl);
+  --btn-px: var(--components-button-padding-horizontal_xl_button);
+  --btn-fs: var(--font-font-size-font-size_xl);
+  --btn-is: var(--icon-icon_size-icon-size_m);
+  --btn-gap: var(--offset-offset_s);
+  --btn-if: var(--icon-font-family-m_icon_font-family);
+  --btn-radius: var(--components-button-border-radius_button);
+  --btn-sh-d: 0 0 var(--blur-shadow-blur_d) var(--color-shadow-color_d); /* shadow_d; смещение 0 0 — нет токена */
+  --btn-sh-b: 0 0 var(--blur-shadow-blur_b) var(--color-shadow-color_b); /* shadow_b; смещение 0 0 — нет токена */
+
+  position: relative; isolation: isolate; box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--btn-gap);
+  height: var(--btn-h); min-width: 0; margin: 0; padding: 0 var(--btn-px); border: 0;
+  border-radius: var(--btn-radius);
+  font-family: var(--font-font-family-default), sans-serif; /* шрифт Inter подключает проект */
+  font-size: var(--btn-fs); font-weight: var(--font-font-weight-regular); line-height: normal;
+  letter-spacing: -.0141em; /* −1.41 % из макета — нет токена */
+  white-space: nowrap; text-decoration: none; cursor: pointer; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  color: var(--btn-fg);
+  text-decoration-line: var(--btn-ul);
+  background: linear-gradient(var(--btn-ov), var(--btn-ov)) var(--btn-bg);
+  box-shadow: inset 0 0 0 1px var(--btn-bd), var(--btn-sh); /* рамка внутрь, как stroke INSIDE в Figma; 1px — нет токена */
+}
+.btn--size-m {
+  --btn-h: var(--inline_height-inline_height_m);
+  --btn-px: var(--components-button-padding-horizontal_m_button);
+  --btn-fs: var(--font-font-size-font-size_m);
+  --btn-is: var(--icon-icon_size-icon-size_s);
+  --btn-gap: var(--components-button-icon-offset_button);
+  --btn-if: var(--icon-font-family-s_icon_font-family);
+}
+/* l (28) — из кода Saby (.controls-button_size-l в _Button.less), в наборе Figma «Базовые» этого размера нет */
+.btn--size-l {
+  --btn-h: var(--inline_height-inline_height_l);
+  --btn-px: var(--offset-offset_m); /* padding-horizontal_l_button — в Figma нет; в Saby это offset_m */
+  --btn-fs: var(--font-font-size-font-size_l);
+  --btn-is: var(--icon-icon_size-icon-size_s);
+  --btn-gap: var(--components-button-icon-offset_button);
+  --btn-if: var(--icon-font-family-s_icon_font-family);
+}
+.btn--size-xl { /* то же, что по умолчанию: класс нужен, чтобы размер был виден в разметке */ }
+.btn--size-5xl {
+  --btn-h: var(--inline_height-inline_height_5xl);
+  --btn-px: var(--components-button-padding-horizontal_5xl_button);
+  --btn-fs: var(--font-font-size-font-size_3xl);
+  --btn-is: var(--icon-icon_size-icon-size_l);
+  --btn-gap: var(--offset-offset_m);
+  --btn-if: var(--icon-font-family-l_icon_font-family);
+}
+
+/* Кнопка-иконка: квадрат без отступов */
+.btn--icon { width: var(--btn-h); padding: 0; }
+
+/* Иконка — любой элемент .btn__icon: глиф шрифта иконок или svg */
+.btn__icon {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: var(--btn-is); height: var(--btn-is);
+  font-family: var(--btn-if); font-size: var(--btn-is); font-weight: normal; font-style: normal; line-height: 1;
+  color: var(--btn-ic);
+}
+.btn__icon svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+
+/* Подчёркивание только под текстом: с .btn оно переходит и на глиф иконки, отменить его внутри нельзя.
+   Поэтому подчёркивает .btn__caption, а без него текст подчёркивается по-прежнему вместе с иконкой */
+.btn--icon, .btn:has(> .btn__caption) { text-decoration-line: none; }
+.btn__caption { text-decoration-line: var(--btn-ul); }
+
+/* Слои вида same и square: заливка (::before) и рамка (::after) со своей прозрачностью */
+.btn::before, .btn::after { content: none; position: absolute; z-index: -1; border-radius: inherit; pointer-events: none; }
+/* Focus в макете нет: остаётся обводка браузера по :focus-visible */
+
+/* ---------- Палитры стилей (buttonStyle) ---------- */
+.btn--style-primary, .btn--style-secondary, .btn--style-success,
+.btn--style-danger, .btn--style-warning, .btn--style-info {
+  --s-solid: var(--s-fill);
+}
+.btn--style-primary {
+  --s-fill: var(--background-contrast-primary_color);
+  --s-fill-h: var(--background-contrast-primary_hover_color);
+  --s-fill-a: var(--background-contrast-primary_active_color);
+  --s-border: var(--border-primary_border-color);
+  --s-border-h: var(--border-primary_hover_border-color);
+  --s-osame: var(--components-button-outlined-same-border-primary_outlined-same_border-color_button);
+  --s-tint: var(--background-primary_background-color);
+  --s-same: var(--background-same-primary_same_background-color);
+  --s-same-h: var(--background-same-primary_hover_same_background-color);
+  --s-same-a: var(--background-same-primary_active_same_background-color);
+  --s-text: var(--text-primary_text-color);
+  --s-text-h: var(--text-primary_hover_text-color);
+  --s-icon: var(--icon-primary_icon-color);
+  --s-icon-h: var(--icon-primary_hover_icon-color);
+}
+.btn--style-secondary {
+  --s-fill: var(--components-button-secondary_contrast_background-color_button);
+  --s-fill-h: var(--background-contrast-secondary_hover_color);
+  --s-fill-a: var(--background-contrast-secondary_active_color);
+  --s-solid: var(--background-contrast-secondary_color);
+  --s-border: var(--border-secondary_border-color);
+  --s-border-h: var(--border-secondary_hover_border-color);
+  --s-osame: var(--components-button-outlined-same-border-secondary_outlined-same_border-color_button);
+  --s-osame-h: var(--components-button-outlined-same-border-secondary_outlined-same_hover-border-color_button);
+  --s-tint: var(--background-secondary_background-color);
+  --s-same: var(--background-same-secondary_same_background-color);
+  --s-same-h: var(--background-same-secondary_hover_same_background-color);
+  --s-same-a: var(--background-same-secondary_active_same_background-color);
+  --s-text: var(--text-secondary_text-color);
+  --s-text-h: var(--text-secondary_hover_text-color);
+  --s-icon: var(--icon-secondary_icon-color);
+  --s-icon-h: var(--icon-secondary_hover_icon-color);
+}
+.btn--style-success {
+  --s-fill: var(--background-contrast-success_color);
+  --s-fill-h: var(--background-contrast-success_hover_color);
+  --s-fill-a: var(--background-contrast-success_active_color);
+  --s-border: var(--border-success_border-color);
+  --s-border-h: var(--border-success_hover_border-color);
+  --s-osame: var(--components-button-outlined-same-border-success_outlined-same_border-color_button);
+  --s-tint: var(--background-success_background-color);
+  --s-same: var(--background-same-success_same_background-color);
+  --s-same-h: var(--background-same-success_hover_same_background-color);
+  --s-same-a: var(--background-same-success_active_same_background-color);
+  --s-text: var(--text-success_text-color);
+  --s-text-h: var(--text-success_hover_text-color);
+  --s-icon: var(--icon-success_icon-color);
+  --s-icon-h: var(--icon-success_hover_icon-color);
+}
+.btn--style-danger {
+  --s-fill: var(--background-contrast-danger_color);
+  --s-fill-h: var(--background-contrast-danger_hover_color);
+  --s-fill-a: var(--background-contrast-danger_active_color);
+  --s-border: var(--border-danger_border-color);
+  --s-border-h: var(--border-danger_hover_border-color);
+  --s-osame: var(--components-button-outlined-same-border-danger_outlined-same_border-color_button);
+  --s-tint: var(--background-danger_background-color);
+  --s-same: var(--background-same-danger_same_background-color);
+  --s-same-h: var(--background-same-danger_hover_same_background-color);
+  --s-same-a: var(--background-same-danger_active_same_background-color);
+  --s-text: var(--text-danger_text-color);
+  --s-text-h: var(--text-danger_hover_text-color);
+  --s-icon: var(--icon-danger_icon-color);
+  --s-icon-h: var(--icon-danger_hover_icon-color);
+}
+.btn--style-warning {
+  --s-fill: var(--background-contrast-warning_color);
+  --s-fill-h: var(--background-contrast-warning_hover_color);
+  --s-fill-a: var(--background-contrast-warning_active_color);
+  --s-border: var(--border-warning_border-color);
+  --s-border-h: var(--border-warning_hover_border-color);
+  --s-osame: var(--components-button-outlined-same-border-warning_outlined-same_border-color_button);
+  --s-tint: var(--background-warning_background-color);
+  --s-same: var(--background-same-warning_same_background-color);
+  --s-same-h: var(--background-same-warning_hover_same_background-color);
+  --s-same-a: var(--background-same-warning_active_same_background-color);
+  --s-text: var(--text-warning_text-color);
+  --s-text-h: var(--text-warning_hover_text-color);
+  --s-icon: var(--icon-warning_icon-color);
+  --s-icon-h: var(--icon-warning_hover_icon-color);
+}
+.btn--style-info {
+  --s-fill: var(--background-contrast-info_color);
+  --s-fill-h: var(--background-contrast-info_hover_color);
+  --s-fill-a: var(--background-contrast-info_active_color);
+  --s-border: var(--border-info_border-color);
+  --s-border-h: var(--border-info_hover_border-color);
+  --s-osame: var(--components-button-outlined-same-border-info_outlined-same_border-color_button);
+  --s-tint: var(--background-info_background-color);
+  --s-same: var(--background-same-info_same_background-color);
+  --s-same-h: var(--background-same-info_hover_same_background-color);
+  --s-same-a: var(--background-same-info_active_same_background-color);
+  --s-text: var(--text-info_text-color);
+  --s-text-h: var(--text-info_hover_text-color);
+  --s-icon: var(--icon-info_icon-color);
+  --s-icon-h: var(--icon-info_hover_icon-color);
+}
+.btn--style-unaccented {
+  --s-text: var(--text-unaccented_text-color);
+  --s-text-h: var(--text-unaccented_hover_text-color);
+  --s-icon: var(--icon-unaccented_icon-color);
+  --s-icon-h: var(--icon-unaccented_hover_icon-color);
+  --s-solid: var(--extra-unaccented_color);
+}
+.btn--style-link {
+  --s-text: var(--text-link_text-color);
+  --s-text-h: var(--text-link_hover_text-color);
+  --s-icon: var(--icon-link_icon-color);
+  --s-icon-h: var(--icon-link_hover_icon-color);
+}
+.btn--style-label {
+  --s-text: var(--text-label_text-color);
+  --s-text-h: var(--text-label_hover_text-color);
+  --s-icon: var(--icon-label_icon-color);
+  --s-icon-h: var(--icon-label_hover_icon-color);
+}
+.btn--style-brand {
+  --s-text: var(--extra-brand_color);
+  --s-text-h: var(--extra-brand_hover_color);
+  --s-icon: var(--extra-brand_color);
+  --s-icon-h: var(--extra-brand_hover_color);
+}
+.btn--style-default {
+  --s-text: var(--text-text-color);
+  --s-text-h: var(--text-hover_text-color);
+  --s-icon: var(--icon-icon-color);
+  --s-icon-h: var(--icon-hover_icon-color);
+}
+
+/* ---------- Виды (component sets) ---------- */
+
+/* filled — заливка цветом стиля, светлый текст, тень */
+.btn--filled {
+  --btn-bg-r: var(--s-fill); --btn-bg-h: var(--s-fill-h); --btn-bg-a: var(--s-fill-a);
+  --btn-fg-r: var(--text-contrast_text-color);
+  --btn-ic-r: var(--icon-contrast_icon-color);
+  --btn-sh-r: var(--btn-sh-d); --btn-sh-a: transparent 0 0;
+  --btn-bg-ro: transparent;
+}
+.btn--filled.btn--size-5xl {
+  --btn-sh-d: 0 4px var(--blur-shadow-blur_b) var(--color-shadow-color_b); /* components/box-shadow_contrast_big_button; смещение 0 4 — нет токена */
+}
+.btn--filled.btn--style-brand {
+  --btn-bg-r: var(--extra-brand_color); --btn-bg-h: var(--extra-brand_hover_color); --btn-bg-a: var(--extra-brand_active_color);
+}
+.btn--filled.btn--style-default {
+  --btn-bg-r: var(--components-button-default_contrast_background-color_button); --btn-bg-h: var(--btn-bg-r);
+  --btn-bg-a: var(--background-active_background-color); /* Components/Button/default_active_background-color_button — в ките нет; в Figma это алиас на Background/active_background-color (в темах Large — на secondary_active_contrast_background-color, её в ките нет) */
+  --btn-fg-r: var(--text-text-color); --btn-ic-r: var(--icon-icon-color);
+  --btn-sh-h: var(--btn-sh-b); --btn-sh-a: var(--btn-sh-b);
+}
+.btn--filled.btn--style-unaccented {
+  --btn-bg-r: var(--background-contrast-unaccented_contrast_background-color);
+  --btn-bg-h: var(--background-contrast-unaccented_hover_contrast_background-color);
+  --btn-bg-a: var(--background-contrast-unaccented_active_contrast_background-color);
+  --btn-fg-r: var(--text-text-color); --btn-ic-r: var(--icon-icon-color);
+  --btn-sh-r: transparent 0 0;
+}
+.btn--filled.btn--style-pale {
+  --btn-bg-r: var(--background-contrast-pale_color); --btn-bg-h: var(--btn-bg-r); --btn-bg-a: var(--background-contrast-pale_hover_color);
+  --btn-bd-h: var(--border-hover_border-color);
+  --btn-fg-r: var(--text-text-color); --btn-ic-r: var(--icon-icon-color);
+  --btn-sh-r: transparent 0 0;
+}
+
+/* outlined — белая, рамка цветом стиля, текст и иконка обычные */
+.btn--outlined {
+  --btn-bg-r: var(--background-background-color); --btn-bg-a: var(--s-tint);
+  --btn-bd-r: var(--s-border); --btn-bd-h: var(--s-border-h);
+  --btn-bg-ro: var(--background-background-color);
+}
+.btn--outlined.btn--style-default {
+  --btn-bg-a: var(--background-background-color); --btn-ov-a: var(--helper-button-brand_background-color);
+  --btn-bd-r: var(--components-button-outlined-same-border-secondary_outlined-same_border-color_button);
+  --btn-bd-h: var(--components-button-outlined-same-border-secondary_outlined-same_hover-border-color_button);
+}
+
+/* same_outlined — как outlined, но рамка бледнее, а иконка цветом стиля */
+.btn--same-outlined {
+  --btn-bg-r: var(--background-background-color); --btn-bg-a: var(--s-tint);
+  --btn-bd-r: var(--s-osame); --btn-bd-h: var(--s-osame-h, var(--s-border-h));
+  --btn-ic-r: var(--s-icon);
+  --btn-bg-ro: var(--background-background-color);
+}
+.btn--same-outlined.btn--style-default, .btn--same-outlined.btn--style-brand {
+  --btn-bg-a: var(--background-background-color); --btn-ov-a: var(--helper-button-brand_background-color);
+  --btn-bd-r: var(--components-button-outlined-same-border-secondary_outlined-same_border-color_button);
+  --btn-bd-h: var(--components-button-outlined-same-border-secondary_outlined-same_hover-border-color_button);
+}
+
+/* same — полупрозрачная заливка цветом стиля, текст и иконка обычные */
+.btn--same::before { content: ""; inset: 0; background: var(--btn-ly); opacity: var(--btn-lyo); }
+.btn--same {
+  --btn-ly-r: var(--s-solid);
+  --btn-lyo-r: .15; --btn-lyo-h: .25; --btn-lyo-a: .35; /* прозрачность слоя background — нет токена */
+  --btn-bg-ro: var(--background-background-color);
+}
+
+/* ghost — без фона, цвет стиля; при наведении бледная подложка */
+.btn--ghost {
+  --btn-bg-h: var(--background-contrast-pale_color); --btn-bg-a: var(--background-contrast-pale_hover_color);
+  --btn-fg-r: var(--s-text);
+  --btn-ic-r: var(--s-icon); --btn-ic-h: var(--s-icon-h);
+}
+
+/* link — текст цветом стиля без отступов; при наведении темнее и с подчёркиванием */
+.btn--link {
+  --btn-px: 0; --btn-radius: 0;
+  --btn-fg-r: var(--s-text); --btn-fg-h: var(--s-text-h);
+  --btn-ic-r: var(--s-icon); --btn-ic-h: var(--s-icon-h);
+  --btn-ul-h: underline;
+}
+.btn--link.btn--underline { --btn-ul-r: underline; }
+
+/* square — прямоугольник: светлая заливка, рамка цветом стиля, цветной текст */
+.btn--square::before { content: ""; inset: 1px; background: var(--btn-ly); opacity: var(--btn-lyo); } /* заливка отступает от края на 1px — нет токена */
+.btn--square::after { content: ""; inset: 0; box-shadow: inset 0 0 0 1px var(--btn-lb); opacity: var(--btn-lbo); }
+.btn--square {
+  --btn-radius: var(--border-radius-border-radius_xs);
+  --btn-gap: var(--offset-offset_2xs);
+  --btn-ly-r: var(--s-same); --btn-ly-h: var(--s-same-h); --btn-ly-a: var(--s-same-a);
+  --btn-lyo-r: .75; /* прозрачность слоя background — нет токена */
+  --btn-lb-r: var(--s-border); --btn-lbo-r: .4; /* прозрачность слоя border — нет токена */
+  --btn-fg-r: var(--s-text); --btn-ic-r: var(--s-icon);
+}
+.btn--square.btn--size-m { --btn-radius: var(--border-radius-border-radius_2xs); --btn-gap: var(--components-button-icon-offset_button); }
+.btn--square.btn--size-5xl { --btn-gap: var(--offset-offset_m); }
+.btn--square.btn--icon { --btn-radius: var(--border-radius-border-radius_2xs); }
+.btn--square.btn--style-default {
+  --btn-ly-r: var(--components-button-default_contrast_background-color_button); --btn-ly-h: var(--btn-ly-r);
+  --btn-ly-a: var(--background-active_background-color); /* Components/Button/default_active_background-color_button — в ките нет; в Figma это алиас на Background/active_background-color (в темах Large — на secondary_active_contrast_background-color, её в ките нет) */
+  --btn-lb-r: var(--border-unaccented_border-color);
+  --btn-lyo-h: .85; --btn-lbo-r: .75; --btn-lbo-h: .85; /* прозрачность слоёв — нет токена */
+  --btn-fg-r: var(--text-text-color); --btn-ic-r: var(--icon-icon-color);
+}
+
+/* translucent — полупрозрачная кнопка поверх картинки */
+.btn--translucent.btn--style-dark {
+  --btn-bg-r: var(--components-button-translucent_background-color_button);
+  --btn-bg-h: var(--components-button-translucent_hover_background-color_button);
+  --btn-bg-a: var(--components-button-translucent_active_background-color_button);
+  --btn-fg-r: var(--text-contrast_text-color); --btn-ic-r: var(--icon-contrast_icon-color);
+}
+.btn--translucent.btn--style-light {
+  --btn-bg-r: var(--background-opacity-translucent_background-color_light);
+  --btn-bg-h: var(--background-opacity-translucent_hover_background-color_light);
+  --btn-bg-a: var(--background-opacity-translucent_active_background-color_light);
+}
+.btn--translucent { --btn-bg-ro: transparent; }
+
+/* ---------- Состояния ---------- */
+.btn {
+  --btn-bg: var(--btn-bg-r, transparent);
+  --btn-ov: var(--btn-ov-r, transparent);
+  --btn-bd: var(--btn-bd-r, transparent);
+  --btn-sh: var(--btn-sh-r, transparent 0 0);
+  --btn-fg: var(--btn-fg-r, var(--text-text-color));
+  --btn-ic: var(--btn-ic-r, var(--icon-icon-color));
+  --btn-ul: var(--btn-ul-r, none);
+  --btn-ly: var(--btn-ly-r, transparent);
+  --btn-lyo: var(--btn-lyo-r, 1);
+  --btn-lb: var(--btn-lb-r, transparent);
+  --btn-lbo: var(--btn-lbo-r, 1);
+}
+.btn.is-hover, .btn:hover {
+  --btn-bg: var(--btn-bg-h, var(--btn-bg-r, transparent));
+  --btn-ov: var(--btn-ov-h, var(--btn-ov-r, transparent));
+  --btn-bd: var(--btn-bd-h, var(--btn-bd-r, transparent));
+  --btn-sh: var(--btn-sh-h, var(--btn-sh-r, transparent 0 0));
+  --btn-fg: var(--btn-fg-h, var(--btn-fg-r, var(--text-text-color)));
+  --btn-ic: var(--btn-ic-h, var(--btn-ic-r, var(--icon-icon-color)));
+  --btn-ul: var(--btn-ul-h, var(--btn-ul-r, none));
+  --btn-ly: var(--btn-ly-h, var(--btn-ly-r, transparent));
+  --btn-lyo: var(--btn-lyo-h, var(--btn-lyo-r, 1));
+  --btn-lb: var(--btn-lb-h, var(--btn-lb-r, transparent));
+  --btn-lbo: var(--btn-lbo-h, var(--btn-lbo-r, 1));
+}
+.btn.is-active, .btn:active {
+  --btn-bg: var(--btn-bg-a, var(--btn-bg-h, var(--btn-bg-r, transparent)));
+  --btn-ov: var(--btn-ov-a, var(--btn-ov-h, var(--btn-ov-r, transparent)));
+  --btn-bd: var(--btn-bd-a, var(--btn-bd-h, var(--btn-bd-r, transparent)));
+  --btn-sh: var(--btn-sh-a, var(--btn-sh-h, var(--btn-sh-r, transparent 0 0)));
+  --btn-fg: var(--btn-fg-a, var(--btn-fg-h, var(--btn-fg-r, var(--text-text-color))));
+  --btn-ic: var(--btn-ic-a, var(--btn-ic-h, var(--btn-ic-r, var(--icon-icon-color))));
+  --btn-ul: var(--btn-ul-a, var(--btn-ul-h, var(--btn-ul-r, none)));
+  --btn-ly: var(--btn-ly-a, var(--btn-ly-h, var(--btn-ly-r, transparent)));
+  --btn-lyo: var(--btn-lyo-a, var(--btn-lyo-h, var(--btn-lyo-r, 1)));
+  --btn-lb: var(--btn-lb-a, var(--btn-lb-h, var(--btn-lb-r, transparent)));
+  --btn-lbo: var(--btn-lbo-a, var(--btn-lbo-h, var(--btn-lbo-r, 1)));
+}
+
+/* readOnly: серый текст и иконка; рамка у видов с рамкой или заливкой, у ghost и link — только цвет */
+.btn.is-readonly, .btn:disabled {
+  --btn-bg: var(--btn-bg-ro, transparent);
+  --btn-ov: transparent;
+  --btn-bd: var(--border-readonly_border-color);
+  --btn-sh: transparent 0 0;
+  --btn-fg: var(--text-readonly_text-color);
+  --btn-ic: var(--icon-readonly_icon-color);
+  --btn-ul: none;
+  --btn-ly: transparent;
+  --btn-lb: var(--border-readonly_border-color);
+  --btn-lbo: 1;
+  cursor: default;
+}
+.btn--ghost.is-readonly, .btn--ghost:disabled, .btn--link.is-readonly, .btn--link:disabled,
+.btn--square.is-readonly, .btn--square:disabled { --btn-bd: transparent; }
+
+/* Layout only: booking-specific placement, based on LMS access-direct-limit. */
+.booking-menu{position:fixed;z-index:100;--ui-menu-width:300px;max-inline-size:calc(100vw - 48px)}
+.booking-menu .ui-menu__header{padding-inline-start:var(--offset-offset_m)}
+.booking-menu .ui-menu__external-actions{align-items:center;gap:4px;background:transparent}
+.booking-menu .ui-menu__external-actions > .close-button{--clb-bg-r:var(--background-opacity-translucent_background-color)}
+.booking-menu .ui-menu__save .btn__icon{display:flex;align-items:center;justify-content:center}
+.booking-menu .ui-menu__save .icon-fallback{font:16px/1 Arial}
+.booking-menu .ui-menu__item{font-size:var(--font-font-size-font-size_m)}
+.booking-menu .ui-menu__radio{width:1px;height:1px}
+.booking-menu .duration{padding:var(--offset-offset_xs) var(--offset-offset_m) var(--offset-offset_xs) calc(var(--offset-offset_m) + var(--offset-offset_m) + var(--offset-offset_3xs))}
+.booking-menu .menu-note{padding:var(--offset-offset_2xs) var(--offset-offset_m) 0 calc(var(--offset-offset_m) + var(--offset-offset_m) + var(--offset-offset_3xs));max-width:none}
+.reminder{min-height:32px;display:flex;align-items:center;gap:0}
+.reminder > .checkbox{flex:0 1 auto}
+.save.btn{margin-left:auto;background:var(--background-contrast-success_color);color:var(--text-contrast_text-color)}
+</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.22.0/tokens.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.22.0/fonts/fonts.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.22.0/components/button/button.css">
@@ -14,88 +1378,62 @@
 :root{color-scheme:light;--surface:var(--background-background-color,#fff);--page:var(--background-unaccented_background-color,#f8f8f8);--ink:var(--text-text-color,#000);--label:var(--text-label_text-color,#8991a9);--link:var(--text-link_text-color,#2562aa);--line:var(--border-border-color,#eaeaea);--accent:var(--extra-marker_color,#df5900)}
 *{box-sizing:border-box;animation:none!important;transition:none!important} [hidden]{display:none!important} body{margin:0;min-height:100vh;display:grid;place-items:center;padding:46px;background:#c4cbd0;color:var(--ink);font:var(--font-font-size-font-size_m,14px)/1.4 var(--font-font-family-default,Inter),Arial,sans-serif;letter-spacing:-.0141em}button,input{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #8eafd7;outline-offset:2px}
 .window{width:min(952px,100%);min-height:716px;background:var(--page);box-shadow:0 0 24px #0003;display:grid;grid-template-columns:minmax(0,1fr) 160px 52px;grid-template-rows:44px auto;align-items:start;position:relative}
-.header{grid-column:1/3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 12px 0 20px;height:44px;color:var(--label)}.company{margin-left:auto;white-space:nowrap}.main{min-width:0;grid-column:1;grid-row:2;padding:0 4px 8px 8px}.catalog-label{height:30px;display:flex;align-items:center;padding-left:12px;color:var(--label)}.course-name{display:flex;align-items:center;gap:10px;height:32px;padding:0 8px;margin:0;font-size:var(--font-font-size-font-size_3xl,18px);font-weight:var(--font-font-weight-bold,600)}.card{background:var(--surface);border-radius:var(--border-radius-border-radius_s,8px);padding:8px 12px;margin:0 0 8px}.card:last-child{margin-bottom:0}.setting-row{display:grid;grid-template-columns:151px minmax(0,1fr);align-items:center;min-height:32px}.setting-label{color:var(--label);white-space:nowrap}.setting-label.heading,.card h2{color:var(--ink);font-weight:var(--font-font-weight-bold,600);font-size:var(--font-font-size-font-size_m,14px);margin:0}.card h2{height:32px;display:flex;align-items:center}.control{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}.reference-link{color:var(--link)}.link.btn{height:auto;min-height:24px;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent;color:var(--link);font-size:inherit;line-height:20px;text-align:left;white-space:normal}.link.btn:hover{text-decoration:underline}.tumbler--size-m{--tb-h:24px}.tumbler{display:inline-flex;align-items:center;max-width:100%;height:24px;border-radius:100px;background:var(--background-contrast-pale_color,#f1f1f1);padding:1px;gap:1px}.tumbler__item{position:relative;display:flex;align-items:center;justify-content:center;height:22px;border-radius:100px;padding:0 12px;color:var(--text-label_contrast_text-color,#656c87);white-space:nowrap}.tumbler__item:has(:checked){background:var(--surface);color:var(--ink);box-shadow:0 0 4px #0002}.tumbler__input,.ui-menu__radio{position:absolute;width:1px;height:1px;opacity:0}.tumbler__item:has(:focus-visible),.ui-menu__choice:has(:focus-visible){outline:2px solid #8eafd7}.tumbler:not(.is-readonly) .tumbler__item{cursor:pointer}.saby-icon{font-family:cbuc-icons24,var(--icon-font-family-m_icon_font-family),sans-serif;font-size:24px;line-height:1;font-style:normal;color:var(--icon-secondary_icon-color,#656c87);display:inline-flex;align-items:center;justify-content:center}.icon16{font-size:16px}.info-icon{margin-left:auto;font-size:16px;width:16px;height:16px;flex:none;color:var(--label);border:1px solid currentColor;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:12px Arial;cursor:help;background:transparent;padding:0}.side{grid-column:2;grid-row:2;margin-top:62px;padding:0}.side .ml__item{position:relative;display:flex;cursor:default;min-height:31px;align-items:center;padding:0 16px;font-size:15px;border-radius:6px}.side .ml__item:not(.is-selected):hover{background:transparent}.side .ml__item.is-selected{background:var(--components-list-master_item_selected_background-color_list,#eaf2ff);font-weight:600}.side .ml__item.is-selected::before{content:'';position:absolute;left:0;top:7px;width:3px;height:16px;border-radius:2px;background:var(--accent)}.tools{grid-row:1/3;grid-column:3;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:7px 10px 6px;gap:7px}.tools-top,.tools-bottom{display:flex;flex-direction:column;align-items:center;gap:7px}.tools-bottom{gap:16px}.tool{height:32px;width:32px;display:flex;align-items:center;justify-content:center;color:#656c87;font-size:20px}.tool svg,.course-name svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.course-name svg{width:18px;height:18px;color:#656c87}.tool-circle{border-radius:50%;background:var(--background-contrast-pale_color,#eee)}.tool-help{border-radius:50%;background:var(--background-same-info_same_background-color,#eeebff);border:1px solid var(--background-same-info_active_same_background-color,#d4ccff);color:#5943bc;font-size:20px}.today{font-size:14px;line-height:12px;flex-direction:column;color:var(--ink)}.today small{font-size:11px}.save.btn{flex:none;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:var(--background-success_background-color,#10a333);color:#fff;font-size:22px;display:grid;place-items:center}.save svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.window-close{width:32px;height:32px;border:0;border-radius:50%;background:var(--background-contrast-pale_color,#eee);color:#656c87}.window-close:empty::after{content:'×';font-size:24px;line-height:1}.window-close:has(::before)::after{content:none}.input{display:flex;min-width:0}.input__body{flex:1;min-width:0}.input__field{display:flex;align-items:flex-end;border-bottom:1px solid var(--border-unaccented_border-color,#cdd2db);height:24px}.input__control{width:100%;min-width:0;background:transparent;border:0;padding:0 0 2px;color:var(--ink);outline:0}.input__control::placeholder{color:var(--components-input-placeholder-color_inputtext,#b6bdcc)}.price{width:100px;font-size:20px}.price .input__field{height:28px}.short-url{flex:1;min-width:110px}.divider{height:1px;background:var(--line);margin:4px 0}.reminder{min-height:32px;display:flex;align-items:center;gap:4px}.checkbox{display:inline-flex;align-items:center;gap:4px}.checkbox__input{position:absolute;opacity:0;width:1px;height:1px}.checkbox__box{width:12px;height:12px;border:1px solid #cdd2db;border-radius:4px;background:white;flex:none}.booking-menu{position:fixed;z-index:10;min-width:274px;max-width:calc(100vw - 32px);width:max-content;padding:12px 8px 8px;border-radius:8px;background:var(--surface);box-shadow:0 2px 12px #0003}.ui-menu__list{list-style:none;padding:0;margin:0;display:grid;gap:2px}.booking-menu .ui-menu__item{position:relative;display:flex;align-items:center;cursor:pointer;font-size:var(--font-font-size-font-size_m,14px);min-height:32px;padding:0 12px 0 4px;border-radius:6px;gap:4px}.ui-menu__item:hover{background:var(--components-dropdownpopup-item_hover_background-color_menu,#f1f3f5)}.ui-menu__radio-marker{width:14px;display:grid;place-items:center;flex:none}.ui-menu__radio-marker::before{content:'';width:6px;height:6px;border-radius:50%}.ui-menu__radio:checked~.ui-menu__radio-marker::before{background:var(--accent)}.ui-menu__footer{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:8px;padding:0 8px}.duration{display:flex;align-items:center;gap:6px;padding:6px 12px 6px 20px}.duration .input{width:52px}.duration input{appearance:textfield}.duration input::-webkit-inner-spin-button,.duration input::-webkit-outer-spin-button{appearance:none;margin:0}.menu-note{padding:4px 12px 0 20px;max-width:300px;color:var(--label);font-size:12px}.error{color:var(--text-danger_text-color,#c2140a);font-size:12px;padding:2px 12px}.apply{border:0;background:var(--background-primary_background-color,#2562aa);color:white;border-radius:100px;min-height:24px;padding:0 12px}.cancel{background:none;border:0;color:var(--link);padding:0 8px;min-height:24px}.menu-close{position:absolute;right:-12px;top:8px;width:24px;height:24px;border:0;background:#e9e9e9;border-radius:50%;color:#777;font-size:18px;line-height:1}.save-status{position:absolute;right:60px;top:48px;color:var(--text-success_text-color,#159b36);font-size:12px;z-index:4;background:var(--surface);padding:4px 8px;border-radius:4px}.reopen{display:none}body.is-closed .window{display:none}body.is-closed .reopen{display:inline-flex}.reopen{border:0;background:white;color:var(--link);padding:8px 16px;border-radius:20px}
-@media(max-width:850px){body{padding:12px}.window{grid-template-columns:minmax(0,1fr) 145px 48px;min-height:680px}.header{padding-left:12px}.setting-row{grid-template-columns:145px minmax(0,1fr)}}@media(max-width:600px){body{padding:0;display:block;background:var(--page)}.window{min-height:100vh;grid-template-columns:minmax(0,1fr) 42px;box-shadow:none}.header{grid-column:1;min-height:44px}.header .company{display:none}.side{display:none}.tools{grid-column:2;padding:7px 5px}.main{padding-right:4px}.setting-row{grid-template-columns:minmax(0,1fr);gap:2px;padding:4px 0}.setting-label{white-space:normal}.tumbler__item{padding:0 6px}.control{gap:4px}.short-url{min-width:100px}}
+.header{grid-column:1/3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 12px 0 20px;height:44px;color:var(--label)}.company{margin-left:auto;white-space:nowrap}.main{min-width:0;grid-column:1;grid-row:2;padding:0 4px 8px 8px}.catalog-label{height:30px;display:flex;align-items:center;padding-left:12px;color:var(--label)}.course-name{display:flex;align-items:center;gap:10px;height:32px;padding:0 8px;margin:0;font-size:var(--font-font-size-font-size_3xl,18px);font-weight:var(--font-font-weight-bold,600)}.card{background:var(--surface);border-radius:var(--border-radius-border-radius_s,8px);padding:8px 12px;margin:0 0 8px}.card:last-child{margin-bottom:0}.setting-row{display:grid;grid-template-columns:151px minmax(0,1fr);align-items:center;min-height:32px}.setting-label{color:var(--label);white-space:nowrap}.setting-label.heading,.card h2{color:var(--ink);font-weight:var(--font-font-weight-bold,600);font-size:var(--font-font-size-font-size_m,14px);margin:0}.card h2{height:32px;display:flex;align-items:center}.control{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}.reference-link{color:var(--link)}.link.btn{height:auto;min-height:24px;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent;color:var(--link);font-size:inherit;line-height:20px;text-align:left;white-space:normal}.link.btn:hover{text-decoration:underline}.ui-menu__radio{position:absolute;width:1px;height:1px;opacity:0}.saby-icon{font-family:cbuc-icons24,var(--icon-font-family-m_icon_font-family),sans-serif;font-size:24px;line-height:1;font-style:normal;color:var(--icon-secondary_icon-color,#656c87);display:inline-flex;align-items:center;justify-content:center}.icon16{font-size:16px}.info-icon{margin-left:auto;font-size:16px;width:16px;height:16px;flex:none;color:var(--label);border:1px solid currentColor;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:12px Arial;cursor:help;background:transparent;padding:0}.side{grid-column:2;grid-row:2;margin-top:62px;padding:0}.side .ml__item{position:relative;display:flex;cursor:default;min-height:31px;align-items:center;padding:0 16px;font-size:15px;border-radius:6px}.side .ml__item:not(.is-selected):hover{background:transparent}.side .ml__item.is-selected{background:var(--components-list-master_item_selected_background-color_list,#eaf2ff);font-weight:600}.side .ml__item.is-selected::before{content:'';position:absolute;left:0;top:7px;width:3px;height:16px;border-radius:2px;background:var(--accent)}.tools{grid-row:1/3;grid-column:3;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:7px 10px 6px;gap:7px}.tools-top,.tools-bottom{display:flex;flex-direction:column;align-items:center;gap:7px}.tools-bottom{gap:16px}.tool{height:32px;width:32px;display:flex;align-items:center;justify-content:center;color:#656c87;font-size:20px}.tool svg,.course-name svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.course-name svg{width:18px;height:18px;color:#656c87}.tool-circle{border-radius:50%;background:var(--background-contrast-pale_color,#eee)}.tool-help{border-radius:50%;background:var(--background-same-info_same_background-color,#eeebff);border:1px solid var(--background-same-info_active_same_background-color,#d4ccff);color:#5943bc;font-size:20px}.today{font-size:14px;line-height:12px;flex-direction:column;color:var(--ink)}.today small{font-size:11px}.save.btn{flex:none;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:var(--background-success_background-color,#10a333);color:#fff;font-size:22px;display:grid;place-items:center}.save svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.input{display:flex;min-width:0}.input__body{flex:1;min-width:0}.input__field{display:flex;align-items:flex-end;border-bottom:1px solid var(--border-unaccented_border-color,#cdd2db);height:24px}.input__control{width:100%;min-width:0;background:transparent;border:0;padding:0 0 2px;color:var(--ink);outline:0}.input__control::placeholder{color:var(--components-input-placeholder-color_inputtext,#b6bdcc)}.price{width:100px;font-size:20px}.price .input__field{height:28px}.short-url{flex:1;min-width:110px}.divider{height:1px;background:var(--line);margin:4px 0}.reminder{min-height:32px;display:flex;align-items:center;gap:4px}.booking-menu{position:fixed;z-index:10}.duration{display:flex;align-items:center;gap:6px;padding:6px 12px 6px 20px}.duration .input{width:52px}.duration input{appearance:textfield}.duration input::-webkit-inner-spin-button,.duration input::-webkit-outer-spin-button{appearance:none;margin:0}.menu-note{padding:4px 12px 0 20px;max-width:300px;color:var(--label);font-size:12px}.error{color:var(--text-danger_text-color,#c2140a);font-size:12px;padding:2px 12px}.save-status{position:absolute;right:60px;top:48px;color:var(--text-success_text-color,#159b36);font-size:12px;z-index:4;background:var(--surface);padding:4px 8px;border-radius:4px}.reopen{display:none}body.is-closed .window{display:none}body.is-closed .reopen{display:inline-flex}.reopen{border:0;background:white;color:var(--link);padding:8px 16px;border-radius:20px}
 
-/* Системная область из проекта LMS; сцена сохраняет окно параметров Booking. */
-body{display:block;padding:0;background:#c4cbd0}
-    .prototype-layout { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:10px; align-items:start; min-height:100vh; padding-right:6px; }
-    .prototype-system.df-panel { position:sticky; top:0; left:auto; width:300px; height:100vh; max-height:100dvh; padding:6px; border-radius:8px; background:#F0F0F0; box-shadow:0 0 var(--blur-shadow-blur_d) var(--color-shadow-color_d); z-index:5; }
-    .prototype-system .df-panel__top { gap:6px; }
-    .prototype-system .df-devices { padding-left:0; }
-    .prototype-system .df-size { padding-left:6px; }
-    .prototype-system .df-options { margin-top:8px; padding:6px 6px; gap:0; }
-    .prototype-system .df-radio { width:100%; min-height:24px; }
-    .prototype-system .df-radio__text { font-size:14px; }
-    @media(max-width:700px) { .prototype-layout { grid-template-columns:minmax(0,1fr); padding-right:0; gap:0; } .prototype-system.df-panel { position:relative; width:auto; height:auto; max-height:none; margin:0 8px 8px; } }
-.prototype-stage{min-width:0;min-height:100vh;display:grid;place-items:center;padding:12px;container-type:inline-size}
-.prototype-system .df-radio.is-on{cursor:default}
-@container (max-width:850px){.window{grid-template-columns:minmax(0,1fr) 145px 48px;min-height:680px}.header{padding-left:12px}.setting-row{grid-template-columns:145px minmax(0,1fr)}}
-@container (max-width:600px){.window{grid-template-columns:minmax(0,1fr) 42px;min-height:680px}.header{grid-column:1;min-height:44px}.header .company{display:none}.side{display:none}.tools{grid-column:2;padding:7px 5px}.main{padding-right:4px}.setting-row{grid-template-columns:minmax(0,1fr);gap:2px;padding:4px 0}.setting-label{white-space:normal}.tumbler__item{padding:0 6px}.control{gap:4px}.short-url{min-width:100px}}
-@media(max-width:700px){.prototype-stage{min-height:0;padding:8px}.prototype-system.df-panel{min-height:90px}}
+/* Scene and system area, following LMS reference 9895:123778. */
+body{display:block;place-items:normal;padding:0;margin:0;background:#e8e8e8;min-height:100vh}
+.prototype-layout{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:10px;align-items:start;min-height:100vh}
+.prototype-stage{min-width:0;min-height:100vh;background:var(--page);display:block}
+.window{width:100%;max-width:1024px;min-height:768px;box-shadow:none;background:var(--page);grid-template-columns:minmax(0,1fr) 176px 52px}
+.header{padding-left:20px}.main{padding-left:8px}.catalog-label,.course-name{padding-left:12px}
+.side .ml__item{padding:0 8px 0 16px;overflow:visible}.side .ml__caption{overflow:visible;text-overflow:clip;white-space:nowrap;flex:none;max-width:none}
+.prototype-system.df-panel{position:sticky;top:0;left:auto;width:300px;height:100vh;min-height:0;padding:6px;border-radius:8px;background:var(--surface);box-shadow:none;z-index:5;overflow:auto}
+.prototype-system .df-panel__top{gap:6px}.prototype-system .df-devices{padding-left:0}.prototype-system .df-size{padding-left:6px}.prototype-system .df-card{background:#f0f0f0;margin-top:2px;padding:6px}.prototype-system .df-options{margin:0;gap:0}.prototype-system .df-radio{width:100%;min-height:24px;cursor:default}.prototype-system .df-radio__text{font-size:14px}
+.reference-tumbler{pointer-events:none}.reference-tumbler .tumbler__item{cursor:default}
+.save.btn{background:var(--background-contrast-success_color,#129f35);color:var(--text-contrast_text-color,#fff)}
+.saby-glyph{display:none;align-items:center;justify-content:center;font-style:normal;font-weight:400;line-height:1;letter-spacing:0;flex:none}
+.glyph-24{font-family:var(--icon-font-family-m_icon_font-family,"cbuc-icons24");font-size:24px}.glyph-16{font-family:var(--icon-font-family-s_icon_font-family,"cbuc-icons");font-size:16px}
+html.font-icons24 .glyph-24,html.font-icons16 .glyph-16{display:inline-flex}
+html.font-icons24 .glyph-24+.icon-fallback,html.font-icons16 .glyph-16+.icon-fallback{display:none}
+.info-icon:has(.saby-glyph){width:24px;height:24px;border:0;background:transparent}.info-icon .icon-fallback{width:16px;height:16px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center}
+.course-name .saby-glyph{color:var(--icon-secondary_icon-color,#656c87)}.tool.danger-icon{color:var(--icon-danger_icon-color,#c2140a)}
 
+body.is-closed .prototype-stage{padding:20px}
+@media(max-width:1100px){.prototype-layout{grid-template-columns:minmax(0,1fr)}.prototype-system.df-panel{position:relative;width:auto;height:auto;min-height:92px;margin:0 8px 8px}.prototype-stage{min-height:0}}
+@media(max-width:760px){.window{grid-template-columns:minmax(0,1fr) 44px;min-height:100vh}.header{grid-column:1;padding-left:20px}.header .company{display:none}.side{display:none}.tools{grid-column:2;padding:7px 6px}.setting-row{grid-template-columns:minmax(0,1fr);gap:2px;padding:4px 0}.setting-label{white-space:normal}.control{gap:6px}.tumbler{max-width:100%}.short-url{min-width:110px}.header>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 
-/* Maintain the 1024 × 768 reference scene independently of the 300px system area.
-   CSS zoom preserves layout geometry and browser hit testing; the fixed popover is outside the scene. */
-.prototype-stage{container-type:normal;display:flex;align-items:flex-start;justify-content:center;overflow:auto;min-width:0;padding:0;min-height:100vh}
-.prototype-canvas{width:1024px;min-width:1024px;min-height:768px;display:grid;place-items:center;flex:none;zoom:var(--scene-scale,1);padding:24px 36px}
-.prototype-canvas .window{width:952px;min-height:716px;grid-template-columns:minmax(0,1fr) 160px 52px}
-.prototype-canvas .header{grid-column:1/3;height:44px;padding:6px 12px 0 20px}
-.prototype-canvas .header .company{display:block}
-.prototype-canvas .side{display:block}
-.prototype-canvas .tools{grid-column:3;padding:7px 10px 6px}
-.prototype-canvas .main{padding:0 4px 8px 8px}
-.prototype-canvas .setting-row{grid-template-columns:151px minmax(0,1fr);gap:0;padding:0}
-.prototype-canvas .setting-label{white-space:nowrap}
-.prototype-canvas .tumbler__item{padding:0 12px}
-.prototype-canvas .control{gap:6px}
-.prototype-canvas .short-url{min-width:110px}
-.saby-glyph{display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:400;line-height:1;letter-spacing:0;flex:none}
-.glyph-24{font-family:var(--icon-font-family-m_icon_font-family,"cbuc-icons24");font-size:24px}
-.glyph-16{font-family:var(--icon-font-family-s_icon_font-family,"cbuc-icons");font-size:16px}
-.course-name .saby-glyph{color:var(--icon-secondary_icon-color,#656c87)}
-.info-icon{border:0;border-radius:0;width:24px;height:24px;color:var(--icon-label_icon-color,#8991a9);background:transparent}
-.danger-icon{color:var(--icon-danger_icon-color,#c2140a)}
-.save.btn{background:var(--background-contrast-success_color,#10a333);color:var(--text-contrast_text-color,#fff);box-shadow:0 0 var(--blur-shadow-blur_d,4px) var(--color-shadow-color_d,#0002)}
-.save.btn:hover{background:var(--background-contrast-success_hover_color,#078a2c)}
-.window-close,.menu-close{font-size:0}
-.window-close:empty::after{content:none}
-.menu-close{background:var(--background-contrast-pale_color,#eee)}
-.apply.btn{background:var(--background-contrast-primary_color,#2562aa);color:var(--text-contrast_text-color,#fff)}
-.apply.btn:hover{background:var(--background-contrast-primary_hover_color,#215794)}
-.prototype-system .df-radio.is-on{cursor:default}
-@media(max-width:700px){.prototype-stage{min-height:0}.prototype-system.df-panel{min-height:90px}}
+@font-face{font-family:"SabyKit16";font-style:normal;font-weight:400;font-display:block;src:url("https://mariesmi.github.io/ui-kit/fonts/cbuc-icons.ttf") format("truetype"),url("https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.22.0/fonts/cbuc-icons.ttf") format("truetype")}
+@font-face{font-family:"SabyKit24";font-style:normal;font-weight:400;font-display:block;src:url("https://mariesmi.github.io/ui-kit/fonts/cbuc-icons24.ttf") format("truetype"),url("https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.22.0/fonts/cbuc-icons24.ttf") format("truetype")}
+html.font-kit16 .glyph-16{display:inline-flex;font-family:"SabyKit16"}
+html.font-kit24 .glyph-24{display:inline-flex;font-family:"SabyKit24"}
+html.font-kit16 .glyph-16+.icon-fallback,html.font-kit24 .glyph-24+.icon-fallback{display:none}
+
+/* Original Saby codes first; offline vectors occupy identical icon slots. */
+.tools .tool>.icon-fallback{display:block;flex:none;width:24px;height:24px;stroke:none;fill:currentColor}
+.tools .tool-circle>.icon-fallback,.tools .tool-help>.icon-fallback{width:16px;height:16px}
+.tools .tool-help .glyph-16{font-size:16px}.tools .tool-help>span.icon-fallback{display:grid;place-items:center;line-height:1;font-size:20px}
+html.font-icons24 .tools .glyph-24+.icon-fallback,html.font-icons16 .tools .glyph-16+.icon-fallback,html.font-kit24 .tools .glyph-24+.icon-fallback,html.font-kit16 .tools .glyph-16+.icon-fallback{display:none}
 
 </style></head>
-<body><div class="prototype-layout" data-variant="1"><div class="prototype-stage"><div class="prototype-canvas" id="prototypeCanvas"><button type="button" class="reopen btn btn--outlined btn--style-primary" id="reopen">Открыть параметры курса</button>
-<div class="window" data-figma-node="9800:91741"><header class="header"><span>Тема: Обучение сотрудников › Разработка</span><span class="company">Компания Тензор, ООО</span><button type="button" class="save btn btn--filled btn--style-success btn--icon btn--size-xl" aria-label="Сохранить параметры" id="save"><span class="saby-glyph glyph-24" aria-hidden="true">&#xe75e;</span></button></header>
-<main class="main"><div class="catalog-label">Выберите раздел каталога</div><h1 class="course-name">English Beginner <span class="saby-glyph glyph-16" aria-hidden="true">&#xe660;</span></h1>
-<section class="card" aria-label="Участники"><div class="setting-row"><h2 class="setting-label heading">Участники</h2><div class="control"><div class="tumbler tumbler--size-m is-readonly" role="group" aria-label="Участники"><label class="tumbler__item"><input class="tumbler__input" type="radio" name="participants" checked disabled><span class="tumbler__caption">Все желающие</span></label><label class="tumbler__item"><input class="tumbler__input" type="radio" name="participants" disabled><span class="tumbler__caption">Приглашенные</span></label><label class="tumbler__item"><input class="tumbler__input" type="radio" name="participants" disabled><span class="tumbler__caption">Сотрудники</span></label></div></div></div>
-<div class="setting-row"><span class="setting-label">Поля регистрации</span><div class="control"><span class="reference-link">Имя, e-mail</span></div></div><div class="setting-row"><span class="setting-label">Автосбор данных</span><div class="control"><span class="reference-link">Не требуется</span><span class="info-icon" aria-hidden="true"><span class="saby-glyph glyph-16" aria-hidden="true">&#xe64b;</span></span></div></div><div class="setting-row"><span class="setting-label">Уведомлять о записи</span><div class="control"><span class="reference-link">Преподавателя группы</span></div></div></section>
+<body><div class="prototype-layout"><div class="prototype-stage"><button type="button" class="reopen btn btn--outlined btn--style-primary" id="reopen">Открыть параметры курса</button>
+<div class="window" data-figma-node="9800:91741"><header class="header"><span>Тема: Обучение сотрудников › Разработка</span><button type="button" class="save btn btn--filled btn--style-success btn--icon btn--size-xl" aria-label="Сохранить параметры" id="save"><span class="saby-glyph glyph-24" aria-hidden="true">&#xe75e;</span><svg class="icon-fallback" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></header>
+<main class="main"><div class="catalog-label">Выберите раздел каталога</div><h1 class="course-name">English Beginner <span class="saby-glyph glyph-16" aria-hidden="true">&#xe660;</span><svg class="icon-fallback" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17 12-12 3 3L7 20H4Z M14 7l3 3M4 23h18"/></svg></h1>
+<section class="card" aria-label="Участники"><div class="setting-row"><h2 class="setting-label heading">Участники</h2><div class="control"><div class="tumbler tumbler--size-m reference-tumbler" role="group" aria-label="Участники (пример)" aria-disabled="true"><span class="tumbler__item is-selected"><span class="tumbler__caption">Все желающие</span></span><span class="tumbler__item"><span class="tumbler__caption">Приглашенные</span></span><span class="tumbler__item"><span class="tumbler__caption">Сотрудники</span></span></div></div></div>
+<div class="setting-row"><span class="setting-label">Поля регистрации</span><div class="control"><span class="reference-link">Имя, e-mail</span></div></div><div class="setting-row"><span class="setting-label">Автосбор данных</span><div class="control"><span class="reference-link">Не требуется</span><span class="info-icon" aria-hidden="true"><span class="saby-glyph glyph-16" aria-hidden="true">&#xe64b;</span><span class="icon-fallback" aria-hidden="true">i</span></span></div></div><div class="setting-row"><span class="setting-label">Уведомлять о записи</span><div class="control"><span class="reference-link">Преподавателя группы</span></div></div></section>
 <section class="card" aria-label="Участие" id="participation"><div class="setting-row"><h2 class="setting-label heading">Участие</h2><div class="control"><div class="tumbler tumbler--size-m" role="group" aria-label="Участие"><label class="tumbler__item"><input class="tumbler__input" type="radio" name="participation" value="free"><span class="tumbler__caption">Бесплатное</span></label><label class="tumbler__item"><input class="tumbler__input" type="radio" name="participation" value="paid" checked><span class="tumbler__caption">Платное</span></label></div></div></div>
 <div id="paidOptions"><div class="setting-row"><span class="setting-label">Стоимость</span><div class="control"><label class="input input--size-m price"><span class="input__body"><span class="input__field"><input class="input__control" id="price" inputmode="decimal" placeholder="0.00" aria-label="Стоимость" autocomplete="off"></span></span></label><span>₽</span><span class="reference-link">НДС 22%</span><span>с оплатой</span><span class="reference-link">авансом</span></div></div>
-<div class="setting-row" id="bookingRow"><span class="setting-label">Срок бронирования</span><div class="control"><button type="button" class="link btn btn--link btn--style-link btn--size-m" id="bookingTrigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="bookingMenu">на 3 дня</button><button type="button" class="info-icon" id="bookingInfo" title="При выставлении счета и ручном бронировании. Срок онлайн-оплаты задается системой." aria-label="О настройке срока бронирования"><span class="saby-glyph glyph-16" aria-hidden="true">&#xe64b;</span></button></div></div><div class="setting-row" id="infoText" hidden><span></span><div class="menu-note" style="padding:0;max-width:none">Для счета и ручной брони. Срок онлайн-бронирования задается системой. Изменения действуют только для новых броней.</div></div></div></section>
+<div class="setting-row" id="bookingRow"><span class="setting-label">Срок бронирования</span><div class="control"><button type="button" class="link btn btn--link btn--style-link btn--size-m" id="bookingTrigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="bookingMenu">на 3 дня</button><button type="button" class="info-icon" id="bookingInfo" title="При выставлении счета и ручном бронировании. Срок онлайн-оплаты задается системой." aria-label="О настройке срока бронирования"><span class="saby-glyph glyph-16" aria-hidden="true">&#xe64b;</span><span class="icon-fallback" aria-hidden="true">i</span></button></div></div><div class="setting-row" id="infoText" hidden><span></span><div class="menu-note" style="padding:0;max-width:none">Для счета и ручной брони. Срок онлайн-бронирования задается системой. Изменения действуют только для новых броней.</div></div></div></section>
 <section class="card" aria-label="Публикация"><div class="setting-row"><h2 class="setting-label heading">Публикация</h2><div class="control"><span class="reference-link">на Saby</span></div></div><div class="setting-row"><span class="setting-label">Ссылка</span><div class="control"><span>https://sabyget.ru/course-landing?courseId=</span><label class="input input--size-m short-url"><span class="input__body"><span class="input__field"><input class="input__control" readonly placeholder="короткая ссылка" aria-label="Короткая ссылка"></span></span></label></div></div></section>
-<section class="card" aria-label="Материалы"><h2>Материалы</h2><div class="setting-row"><span class="setting-label">доступны ученикам</span><div class="control"><span class="reference-link">с момента оплаты</span><span>и</span><span class="reference-link">на 30 дней</span><span class="info-icon" aria-hidden="true"><span class="saby-glyph glyph-16" aria-hidden="true">&#xe64b;</span></span></div></div><div class="setting-row"><span class="setting-label">открываются</span><div class="control"><span class="reference-link">последовательно по материалам</span><span class="reference-link">после отправки на проверку</span></div></div><div class="setting-row"><span class="setting-label">отображаются</span><div class="control"><span class="reference-link">в режиме списка</span></div></div><div class="setting-row"><span class="setting-label">недоступные</span><div class="control"><span class="reference-link">отображать серым</span></div></div><div class="divider"></div><div class="setting-row"><span class="setting-label">реакции</span><div class="control"><span class="reference-link">разрешены</span></div></div><div class="setting-row"><span class="setting-label">комментарии</span><div class="control"><span class="reference-link">разрешены</span></div></div><div class="reminder"><label class="checkbox checkbox--outlined"><input type="checkbox" class="checkbox__input" disabled><span class="checkbox__box" aria-hidden="true"></span><span class="checkbox__caption">Напоминание об обучении, если ученик не был на курсе</span></label><span class="info-icon" aria-hidden="true"><span class="saby-glyph glyph-16" aria-hidden="true">&#xe64b;</span></span></div></section></main>
+<section class="card" aria-label="Материалы"><h2>Материалы</h2><div class="setting-row"><span class="setting-label">доступны ученикам</span><div class="control"><span class="reference-link">с момента оплаты</span><span>и</span><span class="reference-link">на 30 дней</span><span class="info-icon" aria-hidden="true"><span class="saby-glyph glyph-16" aria-hidden="true">&#xe64b;</span><span class="icon-fallback" aria-hidden="true">i</span></span></div></div><div class="setting-row"><span class="setting-label">открываются</span><div class="control"><span class="reference-link">последовательно по материалам</span><span class="reference-link">после отправки на проверку</span></div></div><div class="setting-row"><span class="setting-label">отображаются</span><div class="control"><span class="reference-link">в режиме списка</span></div></div><div class="setting-row"><span class="setting-label">недоступные</span><div class="control"><span class="reference-link">отображать серым</span></div></div><div class="divider"></div><div class="setting-row"><span class="setting-label">реакции</span><div class="control"><span class="reference-link">разрешены</span></div></div><div class="setting-row"><span class="setting-label">комментарии</span><div class="control"><span class="reference-link">разрешены</span></div></div><div class="reminder"><label class="checkbox checkbox--outlined"><input type="checkbox" class="checkbox__input" id="reminder"><span class="checkbox__box" aria-hidden="true"></span><span class="checkbox__caption">Напоминание об обучении, если ученик не был на курсе</span></label><span class="info-icon" aria-hidden="true"><span class="saby-glyph glyph-16" aria-hidden="true">&#xe64b;</span><span class="icon-fallback" aria-hidden="true">i</span></span></div></section></main>
 <nav class="side" aria-label="Разделы настроек"><div class="ml"><div class="ml__item"><span class="ml__caption">Описание</span></div><div class="ml__item is-selected" aria-current="page"><span class="ml__caption">Параметры</span></div><div class="ml__item"><span class="ml__caption">Оформление</span></div><div class="ml__item"><span class="ml__caption">Пригласительный</span></div></div></nav>
-<aside class="tools" aria-label="Панель инструментов"><div class="tools-top"><button class="close-button close-button--functional-button close-button--size-l window-close" type="button" id="closeWindow" aria-label="Закрыть параметры"></button><span class="tool danger-icon" title="Удалить"><span class="saby-glyph glyph-24" aria-hidden="true">&#xe65c;</span></span><span class="tool" title="Вид списка"><span class="saby-glyph glyph-24" aria-hidden="true">&#xe67d;</span></span><span class="tool" title="Свернуть или развернуть"><span class="saby-glyph glyph-24" aria-hidden="true">&#xea2f;</span></span><span class="tool" title="Дополнительные действия"><span class="saby-glyph glyph-24" aria-hidden="true">&#xe755;</span></span></div><div class="tools-bottom"><span class="tool tool-circle today">16<small>чт</small></span><span class="tool tool-circle" title="Звонок"><span class="saby-glyph glyph-16" aria-hidden="true">&#xe636;</span></span><span class="tool tool-circle" title="Сообщение"><span class="saby-glyph glyph-16" aria-hidden="true">&#xe65d;</span></span><span class="tool tool-help" title="Помощь"><span class="saby-glyph glyph-16" aria-hidden="true">&#xeb3c;</span></span></div></aside><span class="save-status" id="status" role="status" hidden></span></div>
-</div></div>
-<aside class="df-panel prototype-system" aria-label="Системная панель прототипа">
-  <div class="df-panel__top">
-    <div class="df-devices"><span class="df-device is-on" title="Ноутбук"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 5C1 3.34315 2.34315 2 4 2H12C13.6569 2 15 3.34315 15 5V12H1V5ZM4 3H12C13.1046 3 14 3.89543 14 5V11H2V5C2 3.89543 2.89543 3 4 3Z"/><path fill="currentColor" fill-rule="evenodd" d="M1 14.5C1 13.6716 1.67157 13 2.5 13H13.5C14.3284 13 15 13.6716 15 14.5C15 15.3284 14.3284 16 13.5 16H2.5C1.67157 16 1 15.3284 1 14.5ZM2.5 14H13.5C13.7761 14 14 14.2239 14 14.5C14 14.7761 13.7761 15 13.5 15H2.5C2.22386 15 2 14.7761 2 14.5C2 14.2239 2.22386 14 2.5 14Z"/></svg></span></div>
-    <div class="df-size">1024x768&nbsp; ноутбук (4:3)</div>
-    <div class="df-options" id="prototypeVariants" role="radiogroup" aria-label="Варианты макета">
-      <button type="button" class="df-radio is-on" role="radio" aria-checked="true" tabindex="0" data-variant="1"><span class="df-radio__box" aria-hidden="true"></span><span class="df-radio__text">Вариант 1</span></button>
-    </div>
-  </div>
-</aside>
-</div>
-<div class="ui-menu booking-menu" id="bookingMenu" role="dialog" aria-label="Срок бронирования" hidden><ul class="ui-menu__list">
+<aside class="tools" aria-label="Панель инструментов"><div class="tools-top"><button class="close-button close-button--functional-button close-button--size-l window-close" type="button" id="closeWindow" aria-label="Закрыть параметры"></button><span class="tool" style="color:#c2140a"><span class="saby-glyph glyph-24" aria-hidden="true">&#xe65c;</span><svg class="icon-fallback" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3.2 21.3 20.7 11 13.4 3.1 6.8zM21 3.2 10.8 15.1 4.1 20.8 8.7 13z"/></svg></span><span class="tool"><span class="saby-glyph glyph-24" aria-hidden="true">&#xe67d;</span><svg class="icon-fallback" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2v1.5H3zM7 5h14v1.5H7zM3 9h2v1.5H3zM7 9h14v1.5H7zM7 13h12v1.5H7zM9 17h8l-4 4z"/></svg></span><span class="tool"><span class="saby-glyph glyph-24" aria-hidden="true">&#xea2f;</span><svg class="icon-fallback" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="miter" d="M9 3.5h9v10h-3M5.5 8h9v10.5h-9z"/></svg></span><span class="tool"><span class="saby-glyph glyph-24" aria-hidden="true">&#xe755;</span><svg class="icon-fallback" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="M3.3 17.8c.1-6.7 4.5-9.9 11.5-9.9V4.4l6 5.7-6 5.3v-3.1c-5.7-.7-8.8 1.6-11.5 5.5zM4.6 14.1c2.1-3.7 5.2-5 10.1-5"/></svg></span></div><div class="tools-bottom"><span class="tool tool-circle today">16<small>чт</small></span><span class="tool tool-circle"><span class="saby-glyph glyph-16" aria-hidden="true">&#xe636;</span><svg class="icon-fallback" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="M5.8 3.4 8.7 7 6.9 9.3c1.3 3.1 4 5.8 7.3 7l2.4-1.7 3.6 2.9c.4.4.3 1-.2 1.5-1.4 1.4-3 1.8-4.9 1.2C8.4 18.1 3.1 12.8 2.8 6.5c0-1.4.7-2.7 1.9-3.3.4-.2.8-.1 1.1.2z"/></svg></span><span class="tool tool-circle"><span class="saby-glyph glyph-16" aria-hidden="true">&#xe65d;</span><svg class="icon-fallback" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5c5.3 0 9.3 3.4 9.3 7.6S17.3 18.7 12 18.7c-1.4 0-2.6-.2-3.8-.7l-4.9 2.6 1.2-4.7a6.8 6.8 0 0 1-1.8-4.8c0-4.2 4-7.6 9.3-7.6z"/></svg></span><span class="tool tool-help"><span class="saby-glyph glyph-16" aria-hidden="true">&#xeb3c;</span><span class="icon-fallback" aria-hidden="true">?</span></span></div></aside><span class="save-status" id="status" role="status" hidden></span></div>
+</div><aside class="df-panel prototype-system" aria-label="Системная панель прототипа"><div class="df-panel__top"><div class="df-devices"><span class="df-device is-on" title="Ноутбук"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 5C1 3.34315 2.34315 2 4 2H12C13.6569 2 15 3.34315 15 5V12H1V5ZM4 3H12C13.1046 3 14 3.89543 14 5V11H2V5C2 3.89543 2.89543 3 4 3Z"/><path fill="currentColor" fill-rule="evenodd" d="M1 14.5C1 13.6716 1.67157 13 2.5 13H13.5C14.3284 13 15 13.6716 15 14.5C15 15.3284 14.3284 16 13.5 16H2.5C1.67157 16 1 15.3284 1 14.5ZM2.5 14H13.5C13.7761 14 14 14.2239 14 14.5C14 14.7761 13.7761 15 13.5 15H2.5C2.22386 15 2 14.7761 2 14.5C2 14.2239 2.22386 14 2.5 14Z"/></svg></span></div><div class="df-size">1024x768&nbsp; ноутбук (4:3)</div><div class="df-card"><div class="df-options" role="radiogroup" aria-label="Варианты макета"><button type="button" class="df-radio is-on" role="radio" aria-checked="true"><span class="df-radio__box" aria-hidden="true"></span><span class="df-radio__text">Вариант 1</span></button></div></div></div></aside></div>
+<div class="ui-menu ui-menu--header booking-menu" id="bookingMenu" role="dialog" aria-labelledby="bookingMenuTitle" hidden><div class="ui-menu__header"><div class="ui-menu__title" id="bookingMenuTitle">Срок бронирования</div></div><ul class="ui-menu__list">
 <li><label class="ui-menu__item ui-menu__choice"><input class="ui-menu__radio" type="radio" name="bookingMode" value="none"><span class="ui-menu__radio-marker" aria-hidden="true"></span><span class="ui-menu__choice-text">не бронировать</span></label></li><li><label class="ui-menu__item ui-menu__choice"><input class="ui-menu__radio" type="radio" name="bookingMode" value="hours"><span class="ui-menu__radio-marker" aria-hidden="true"></span><span class="ui-menu__choice-text">на несколько часов</span></label></li><li><label class="ui-menu__item ui-menu__choice"><input class="ui-menu__radio" type="radio" name="bookingMode" value="days"><span class="ui-menu__radio-marker" aria-hidden="true"></span><span class="ui-menu__choice-text">на несколько дней</span></label></li><li><label class="ui-menu__item ui-menu__choice"><input class="ui-menu__radio" type="radio" name="bookingMode" value="unlimited"><span class="ui-menu__radio-marker" aria-hidden="true"></span><span class="ui-menu__choice-text">без ограничения</span></label></li></ul>
-<div class="duration" id="durationRow"><span>на</span><label class="input input--size-m"><span class="input__body"><span class="input__field"><input class="input__control" id="duration" type="number" min="1" max="999" step="1" aria-label="Количество часов или дней" required></span></span></label><span id="unit">дня</span></div><div class="menu-note" id="menuNote"></div><div class="error" id="error" role="alert" hidden>Укажите целое число от 1 до 999.</div><div class="ui-menu__footer"><button type="button" class="cancel btn btn--link btn--style-link btn--size-m" id="cancelBooking">Отмена</button><button type="button" class="apply btn btn--filled btn--style-primary btn--size-m" id="applyBooking">Применить</button></div><button type="button" class="menu-close close-button close-button--external ui-menu__external-close" id="closeBooking" aria-label="Закрыть меню"></button></div>
+<div class="duration" id="durationRow"><span>на</span><label class="input input--size-m"><span class="input__body"><span class="input__field"><input class="input__control" id="duration" type="number" min="1" max="999" step="1" aria-label="Количество часов или дней" required></span></span></label><span id="unit">дня</span></div><div class="menu-note" id="menuNote"></div><div class="error" id="error" role="alert" hidden>Укажите целое число от 1 до 999.</div><div class="ui-menu__external-close ui-menu__external-actions"><button type="button" class="btn btn--filled btn--style-success btn--icon btn--size-l ui-menu__save" id="applyBooking" aria-label="Подтвердить"><span class="btn__icon"><span class="saby-glyph glyph-16" aria-hidden="true">&#xe75e;</span><span class="icon-fallback" aria-hidden="true">✓</span></span></button><button type="button" class="close-button close-button--external" id="closeBooking" aria-label="Закрыть без сохранения"></button></div></div>
 <script>
-'use strict';const $=id=>document.getElementById(id);const modes=['none','hours','days','unlimited'];const defaults={paid:true,price:'',mode:'days',hours:2,days:3};const storageKey='booking-course-settings-v1';function load(){try{const p=JSON.parse(localStorage.getItem(storageKey));if(p&&typeof p.paid==='boolean'&&typeof p.price==='string'&&modes.includes(p.mode)&&['hours','days'].every(k=>Number.isInteger(p[k])&&p[k]>=1&&p[k]<=999))return {...defaults,...p}}catch{}return {...defaults}}let saved=load(),state={...saved},draft=null;
-const plural=(n,forms)=>forms[n%100>=11&&n%100<=14?2:n%10===1?0:n%10>=2&&n%10<=4?1:2];const units=(mode,n)=>plural(n,mode==='hours'?['час','часа','часов']:['день','дня','дней']);function valueLabel(s){if(s.mode==='none')return 'не бронировать';if(s.mode==='unlimited')return 'без ограничения';return 'на '+s[s.mode]+' '+units(s.mode,s[s.mode])}function render(){document.querySelectorAll('input[name="participation"]').forEach(i=>i.checked=i.value===(state.paid?'paid':'free'));$('paidOptions').hidden=!state.paid;$('price').value=state.price;$('bookingTrigger').textContent=valueLabel(state)}function renderDraft(){document.querySelectorAll('input[name="bookingMode"]').forEach(i=>i.checked=i.value===draft.mode);const finite=['hours','days'].includes(draft.mode);$('durationRow').hidden=!finite;$('error').hidden=true;if(finite){$('duration').value=draft[draft.mode];$('unit').textContent=units(draft.mode,draft[draft.mode])}$('menuNote').textContent=draft.mode==='none'?'При выставлении счета место не резервируется. Ручная бронь доступна.':draft.mode==='unlimited'?'Место удерживается до подтверждения участия или снятия брони.':'Для счета и ручной брони. По истечении срока место освобождается.';positionMenu()}
-function positionMenu(){const menu=$('bookingMenu');if(menu.hidden)return;const b=$('bookingTrigger').getBoundingClientRect();menu.style.left=Math.max(8,Math.min(b.left,innerWidth-menu.offsetWidth-18))+'px';const below=b.bottom+4;menu.style.top=Math.max(8,below+menu.offsetHeight<=innerHeight-8?below:b.top-menu.offsetHeight-4)+'px'}function openMenu(){draft={...state};$('bookingMenu').hidden=false;$('bookingTrigger').setAttribute('aria-expanded','true');renderDraft();document.querySelector('input[name="bookingMode"]:checked').focus()}function closeMenu(focus=true){$('bookingMenu').hidden=true;$('bookingTrigger').setAttribute('aria-expanded','false');draft=null;if(focus)$('bookingTrigger').focus()}function validDuration(){const n=Number($('duration').value);return Number.isInteger(n)&&n>=1&&n<=999}function apply(){if(!draft)return;if(['hours','days'].includes(draft.mode)){if(!validDuration()){$('error').hidden=false;$('duration').focus();return}draft[draft.mode]=Number($('duration').value)}state={...state,mode:draft.mode,hours:draft.hours,days:draft.days};render();closeMenu();$('status').hidden=true}
-$('bookingTrigger').addEventListener('click',()=>draft?closeMenu():openMenu());document.querySelectorAll('input[name="bookingMode"]').forEach(i=>i.addEventListener('change',()=>{if(!draft)return;if(['hours','days'].includes(draft.mode)&&validDuration())draft[draft.mode]=Number($('duration').value);draft.mode=i.value;renderDraft()}));$('duration').addEventListener('input',()=>{if(!draft)return;const n=Number($('duration').value);if(validDuration()){$('unit').textContent=units(draft.mode,n);$('error').hidden=true}});$('duration').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();apply()}});$('applyBooking').addEventListener('click',apply);['cancelBooking','closeBooking'].forEach(id=>$(id).addEventListener('click',()=>closeMenu()));document.addEventListener('pointerdown',e=>{if(draft&&!$('bookingMenu').contains(e.target)&&!$('bookingTrigger').contains(e.target))closeMenu(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&draft){e.preventDefault();closeMenu()}});function fitScene(){const stage=document.querySelector('.prototype-stage');const canvas=$('prototypeCanvas');const width=stage.clientWidth;const scale=Math.min(1,Math.max(.5,width/1024));canvas.style.setProperty('--scene-scale',String(scale));positionMenu()}if('ResizeObserver' in window)new ResizeObserver(fitScene).observe(document.querySelector('.prototype-stage'));window.addEventListener('resize',fitScene);fitScene();window.addEventListener('scroll',positionMenu,true);document.querySelectorAll('input[name="participation"]').forEach(i=>i.addEventListener('change',()=>{state.paid=i.value==='paid';if(draft)closeMenu(false);render();$('status').hidden=true}));$('bookingInfo').addEventListener('click',()=>{$('infoText').hidden=!$('infoText').hidden});$('price').addEventListener('input',()=>{state.price=$('price').value;$('status').hidden=true});$('save').addEventListener('click',()=>{if(draft)closeMenu(false);try{localStorage.setItem(storageKey,JSON.stringify(state));saved={...state};$('status').textContent='Параметры сохранены'}catch{$('status').textContent='Не удалось сохранить в браузере'}$('status').hidden=false});$('closeWindow').addEventListener('click',()=>{if(draft)closeMenu(false);if(JSON.stringify(state)!==JSON.stringify(saved)&&!confirm('Закрыть без сохранения изменений?'))return;state={...saved};render();$('status').hidden=true;document.body.classList.add('is-closed');$('reopen').focus()});$('reopen').addEventListener('click',()=>{document.body.classList.remove('is-closed');$('closeWindow').focus()});render();
+'use strict';if(document.fonts){[['cbuc-icons',16,'font-icons16'],['cbuc-icons24',24,'font-icons24'],['SabyKit16',16,'font-kit16'],['SabyKit24',24,'font-kit24']].forEach(([family,size,cls])=>document.fonts.load(size+'px '+family,'\ue75e').then(faces=>{if(faces.some(f=>f.status==='loaded'))document.documentElement.classList.add(cls)}).catch(()=>{}))}const $=id=>document.getElementById(id);const modes=['none','hours','days','unlimited'];const defaults={paid:true,price:'',mode:'days',hours:2,days:3,reminder:false};const storageKey='booking-course-settings-v1';function load(){try{const p=JSON.parse(localStorage.getItem(storageKey));if(p&&typeof p.paid==='boolean'&&typeof p.price==='string'&&modes.includes(p.mode)&&['hours','days'].every(k=>Number.isInteger(p[k])&&p[k]>=1&&p[k]<=999))return {...defaults,...p}}catch{}return {...defaults}}let saved=load(),state={...saved},draft=null;
+const plural=(n,forms)=>forms[n%100>=11&&n%100<=14?2:n%10===1?0:n%10>=2&&n%10<=4?1:2];const units=(mode,n)=>plural(n,mode==='hours'?['час','часа','часов']:['день','дня','дней']);function valueLabel(s){if(s.mode==='none')return 'не бронировать';if(s.mode==='unlimited')return 'без ограничения';return 'на '+s[s.mode]+' '+units(s.mode,s[s.mode])}function render(){document.querySelectorAll('input[name="participation"]').forEach(i=>i.checked=i.value===(state.paid?'paid':'free'));$('paidOptions').hidden=!state.paid;$('price').value=state.price;$('reminder').checked=state.reminder===true;$('bookingTrigger').textContent=valueLabel(state)}function renderDraft(){document.querySelectorAll('input[name="bookingMode"]').forEach(i=>i.checked=i.value===draft.mode);const finite=['hours','days'].includes(draft.mode);$('durationRow').hidden=!finite;$('error').hidden=true;if(finite){$('duration').value=draft[draft.mode];$('unit').textContent=units(draft.mode,draft[draft.mode])}$('menuNote').textContent=draft.mode==='none'?'При выставлении счета место не резервируется. Ручная бронь доступна.':draft.mode==='unlimited'?'Место удерживается до подтверждения участия или снятия брони.':'Для счета и ручной брони. По истечении срока место освобождается.';positionMenu()}
+function positionMenu(){const menu=$('bookingMenu');if(menu.hidden)return;const b=$('bookingTrigger').getBoundingClientRect();menu.style.left=Math.max(8,Math.min(b.left,innerWidth-menu.offsetWidth-22))+'px';const below=b.bottom+4;menu.style.top=Math.max(8,below+menu.offsetHeight<=innerHeight-8?below:b.top-menu.offsetHeight-4)+'px'}function openMenu(){draft={...state};$('bookingMenu').hidden=false;$('bookingTrigger').setAttribute('aria-expanded','true');renderDraft();document.querySelector('input[name="bookingMode"]:checked').focus()}function closeMenu(focus=true){$('bookingMenu').hidden=true;$('bookingTrigger').setAttribute('aria-expanded','false');draft=null;if(focus)$('bookingTrigger').focus()}function validDuration(){const n=Number($('duration').value);return Number.isInteger(n)&&n>=1&&n<=999}function apply(){if(!draft)return;if(['hours','days'].includes(draft.mode)){if(!validDuration()){$('error').hidden=false;$('duration').focus();return}draft[draft.mode]=Number($('duration').value)}state={...state,mode:draft.mode,hours:draft.hours,days:draft.days};render();closeMenu();$('status').hidden=true}
+$('bookingTrigger').addEventListener('click',()=>draft?closeMenu():openMenu());document.querySelectorAll('input[name="bookingMode"]').forEach(i=>i.addEventListener('change',()=>{if(!draft)return;if(['hours','days'].includes(draft.mode)&&validDuration())draft[draft.mode]=Number($('duration').value);draft.mode=i.value;renderDraft()}));$('duration').addEventListener('input',()=>{if(!draft)return;const n=Number($('duration').value);if(validDuration()){$('unit').textContent=units(draft.mode,n);$('error').hidden=true}});$('duration').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();apply()}});$('applyBooking').addEventListener('click',apply);$('closeBooking').addEventListener('click',()=>closeMenu());document.addEventListener('pointerdown',e=>{if(draft&&!$('bookingMenu').contains(e.target)&&!$('bookingTrigger').contains(e.target))closeMenu(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&draft){e.preventDefault();closeMenu()}});window.addEventListener('resize',positionMenu);window.addEventListener('scroll',positionMenu,true);document.querySelectorAll('input[name="participation"]').forEach(i=>i.addEventListener('change',()=>{state.paid=i.value==='paid';if(draft)closeMenu(false);render();$('status').hidden=true}));$('bookingInfo').addEventListener('click',()=>{$('infoText').hidden=!$('infoText').hidden});$('reminder').addEventListener('change',()=>{state.reminder=$('reminder').checked;$('status').hidden=true});$('price').addEventListener('input',()=>{state.price=$('price').value;$('status').hidden=true});$('save').addEventListener('click',()=>{if(draft)closeMenu(false);try{localStorage.setItem(storageKey,JSON.stringify(state));saved={...state};$('status').textContent='Параметры сохранены'}catch{$('status').textContent='Не удалось сохранить в браузере'}$('status').hidden=false});$('closeWindow').addEventListener('click',()=>{if(draft)closeMenu(false);if(JSON.stringify(state)!==JSON.stringify(saved)&&!confirm('Закрыть без сохранения изменений?'))return;state={...saved};render();$('status').hidden=true;document.body.classList.add('is-closed');$('reopen').focus()});$('reopen').addEventListener('click',()=>{document.body.classList.remove('is-closed');$('closeWindow').focus()});render();
 </script></body></html>
