@@ -256,6 +256,11 @@
 [data-variant="1"] .student-booking-dialog__basis,[data-variant="1"] .student-booking-invoice--header{padding:0;border:0;background:transparent;color:#8991a9;font:var(--font-font-weight-regular) var(--font-font-size-font-size_m)/var(--font-line-height-line-height_m) var(--font-font-family-default),Arial,sans-serif;white-space:nowrap;text-decoration:none}
 [data-variant="1"] .student-booking-dialog__body{padding-top:6px}
 [data-variant="1"] .student-booking-info{grid-template-columns:96px 1fr;gap:4px 8px}
+/* Align the deadline value with the booking basis in the header. */
+[data-variant="1"] [data-role="studentBookingModal"]{--booking-label-column:48px;--booking-label-gap:8px}
+[data-variant="1"] [data-role="studentBookingModal"] .student-booking-dialog__title{flex:0 0 var(--booking-label-column);white-space:nowrap}
+[data-variant="1"] [data-role="studentBookingModal"] .student-booking-dialog__title-wrap{gap:var(--booking-label-gap)}
+[data-variant="1"] [data-role="studentBookingModal"] .student-booking-info{grid-template-columns:var(--booking-label-column) minmax(0,1fr);column-gap:var(--booking-label-gap)}
 [data-variant="1"] .student-booking-info dt,[data-variant="1"] .student-booking-info dd{font-size:var(--font-font-size-font-size_m);line-height:var(--font-line-height-line-height_m)}
 [data-variant="1"] .student-booking-info dt{color:#8991a9}
 [data-variant="1"] .student-booking-info dt.is-hidden,[data-variant="1"] .student-booking-info dd.is-hidden{display:none}
