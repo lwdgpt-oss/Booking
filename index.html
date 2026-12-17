@@ -439,7 +439,8 @@ h1,h2,strong,b{font-weight:var(--font-font-weight-bold)}
    list, reason-based grouping, and no row separators. */
 [data-variant="1"] .student-group-heading strong::after{content:none;display:none}
 [data-variant="1"] .student-list--deleted{background:transparent;padding:4px;box-shadow:none;border-radius:0;overflow:auto;scrollbar-width:thin;scrollbar-color:transparent transparent}
-[data-variant="1"] .student-list--deleted:hover{scrollbar-color:#b9c0cc transparent}
+[data-variant="1"] .student-list--deleted{scrollbar-width:none;-ms-overflow-style:none}
+[data-variant="1"] .student-list--deleted::-webkit-scrollbar{display:none}
 [data-variant="1"] .student-deleted-group{display:flex;flex-direction:column;margin:0 0 6px;border:0;border-radius:8px;background:var(--surface);box-shadow:0 1px 6px #00000014;overflow:hidden}
 [data-variant="1"] .student-deleted-group:last-child{margin-bottom:0}
 [data-variant="1"] .student-list--deleted[data-view="single"] .student-deleted-group{min-height:100%;margin-bottom:0}
